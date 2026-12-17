@@ -248,6 +248,9 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .bz-bar i{display:block;height:100%;border-radius:999px}
 .bz-wxnum{font-weight:700;font-size:14px;width:20px;flex:0 0 auto}
 .bz-note{font-size:12px;color:var(--ink-45);line-height:1.6;margin:8px 0 0;text-align:center}
+.bz-hp-row{display:flex;gap:10px;justify-content:space-between;padding:7px 2px;border-bottom:1px dashed var(--line-soft);font-size:14px;line-height:1.6}
+.bz-hp-row b{color:var(--accent);white-space:nowrap}
+.bz-hp-row span{text-align:right}
 .bz-ai{max-width:600px;margin:28px auto 0;padding-top:22px;border-top:1px solid var(--line-accent);text-align:center}
 .bz-ai .btn{display:inline-flex;width:auto;min-width:220px;height:52px;padding:0 36px;font-size:16px}
 .bz-aiout{margin-top:16px;text-align:left;font-size:14.5px;line-height:1.85;white-space:pre-wrap;color:var(--ink)}
@@ -895,6 +898,13 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <section class="panel" id="baziSec" aria-label="八字排盘" hidden>
 <div class="bz-form">
 <div class="bz-field">
+<div class="bz-gender" role="group" aria-label="单盘或合盘">
+<button type="button" class="bz-gbtn" id="bzModeSingle" aria-pressed="true">单盘</button>
+<button type="button" class="bz-gbtn" id="bzModeHepan" aria-pressed="false">合盘</button>
+</div>
+</div>
+<p class="bz-flabel" id="bzPersonALabel" hidden>甲</p>
+<div class="bz-field">
 <label class="bz-flabel" id="bzDateLabel" for="bzDate">出生日期（公历）</label>
 <input type="date" id="bzDate" min="1900-01-01" max="2050-12-31">
 </div>
@@ -934,6 +944,26 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <p class="bz-hint" id="bzLocHint"></p>
 <p class="bz-hint" id="bzTzInfo"></p>
 <p class="bz-hint citystatus" id="bzCityStatus"></p>
+<div id="bzPersonB" hidden>
+<p class="bz-flabel" id="bzPersonBLabel">乙</p>
+<div class="bz-field">
+<label class="bz-flabel" id="bzDateBLabel" for="bzDateB">出生日期（公历）</label>
+<input type="date" id="bzDateB" min="1900-01-01" max="2050-12-31">
+</div>
+<div class="bz-field">
+<label class="bz-flabel" id="bzTimeBLabel" for="bzTimeB">出生时间</label>
+<input type="time" id="bzTimeB">
+<p class="bz-hint"><label><input type="checkbox" id="bzTimeUnknownB"> <span id="bzTimeUnknownBLabel">不知道时间</span></label></p>
+</div>
+<div class="bz-field">
+<span class="bz-flabel" id="bzGenderBLabel">性别</span>
+<div class="bz-gender" role="group" aria-label="性别">
+<button type="button" class="bz-gbtn" id="bzMaleB" aria-pressed="true">男</button>
+<button type="button" class="bz-gbtn" id="bzFemaleB" aria-pressed="false">女</button>
+</div>
+</div>
+<p class="bz-hint" id="bzNoteB"></p>
+</div>
 </div>
 <div class="drawbar">
 <button class="btn primary" id="bzDrawBtn" type="button">开始排盘</button>
@@ -2596,6 +2626,82 @@ disclaimer:"Solo con fines de entretenimiento.",
 copyHead:"[EMBERMOON Carta BaZi]"}
 };
 function BZT(){ return BZ[LANG];}
+/* ===== 八字合盘 ===== */
+var BZHP={
+zh:{single:"单盘",hepan:"合盘",personA:"甲",personB:"乙",unknownTime:"不知道时间",noteB:"乙的盘按输入时间直接排，不做出生地真太阳时校正。",compare:"合盘对照",dmRel:"日主五行",dayBr:"日支（夫妻宫）",yearBr:"年支",wxComp:"五行互补",stemComb:"天干五合",none:"无",noRel:"无特殊合冲刑害",same:"同",selfXing:"自刑",liuhe:"六合",chong:"冲",xing:"刑",hai:"害",po:"破",genAB:"甲生日主乙",genBA:"乙生日主甲",ctlAB:"甲克日主乙",ctlBA:"乙克日主甲",sameEl:"同五行",lacks:"缺",has:"有",full:"五行俱全",greet:"我是 Ember。两张合盘我都看到了，你想先问哪方面？",errDateB:"请先选择乙的出生日期。"},
+en:{single:"Single",hepan:"Synastry",personA:"Person A",personB:"Person B",unknownTime:"Time unknown",noteB:"Person B's chart uses the time as entered, with no birthplace solar-time correction.",compare:"Synastry Comparison",dmRel:"Day-master elements",dayBr:"Day branches (spouse palace)",yearBr:"Year branches",wxComp:"Element complementarity",stemComb:"Stem combinations",none:"None",noRel:"No special relation",same:"Same branch",selfXing:"Self-punishment",liuhe:"Six Harmony",chong:"Clash",xing:"Punishment",hai:"Harm",po:"Break",genAB:"A generates B",genBA:"B generates A",ctlAB:"A controls B",ctlBA:"B controls A",sameEl:"Same element",lacks:"lacks",has:"has",full:"All five present",greet:"I've seen both charts — what would you like to ask first?",errDateB:"Please choose Person B's birth date first."},
+es:{single:"Individual",hepan:"Sinastría",personA:"Persona A",personB:"Persona B",unknownTime:"Hora desconocida",noteB:"La carta de B usa la hora tal como se introdujo, sin corrección solar por lugar de nacimiento.",compare:"Comparación de Sinastría",dmRel:"Elementos del Señor del Día",dayBr:"Ramas del día (palacio del cónyuge)",yearBr:"Ramas del año",wxComp:"Complementariedad de elementos",stemComb:"Combinaciones de troncos",none:"Ninguna",noRel:"Sin relación especial",same:"Misma rama",selfXing:"Autocastigo",liuhe:"Armonía Seis",chong:"Choque",xing:"Castigo",hai:"Daño",po:"Ruptura",genAB:"A genera a B",genBA:"B genera a A",ctlAB:"A controla a B",ctlBA:"B controla a A",sameEl:"Mismo elemento",lacks:"carece de",has:"tiene",full:"Los cinco presentes",greet:"Ya vi ambas cartas, ¿qué quieres preguntar primero?",errDateB:"Elige primero la fecha de nacimiento de la Persona B."}
+};
+function BZHT(){ return BZHP[LANG]||BZHP.zh;}
+var bzHepan=false, bzGenderB="M";
+function hpPairIn(pairs,a,b){ for(var i=0;i<pairs.length;i++){ if((pairs[i][0]===a&&pairs[i][1]===b)||(pairs[i][0]===b&&pairs[i][1]===a)) return true;} return false;}
+function hpBranchRels(a,b){
+var t=BZHT(), out=[];
+if(a===b){ out.push([4,6,9,11].indexOf(a)>=0?t.selfXing:t.same); return out;}
+if(hpPairIn([[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]],a,b)) out.push(t.liuhe);
+if(Math.abs(a-b)===6) out.push(t.chong);
+if(hpPairIn([[0,3]],a,b)||([2,5,8].indexOf(a)>=0&&[2,5,8].indexOf(b)>=0)||([1,10,7].indexOf(a)>=0&&[1,10,7].indexOf(b)>=0)) out.push(t.xing);
+if(hpPairIn([[0,7],[1,6],[2,5],[3,4],[8,11],[9,10]],a,b)) out.push(t.hai);
+if(hpPairIn([[0,9],[1,4],[2,11],[3,6],[5,8],[7,10]],a,b)) out.push(t.po);
+return out.length?out:[t.noRel];
+}
+function hpDmRel(ra,rb){
+var t=BZHT(), ea=STEM_EL[ra.dGZ[0]], eb=STEM_EL[rb.dGZ[0]], rel=(eb-ea+5)%5;
+var w=rel===0?t.sameEl:(rel===1?t.genAB:(rel===4?t.genBA:(rel===2?t.ctlAB:t.ctlBA)));
+return STEMS[ra.dGZ[0]]+"("+BZT().el[ea]+") · "+STEMS[rb.dGZ[0]]+"("+BZT().el[eb]+") — "+w;
+}
+function hpStemCombs(ra,rb){
+var t=BZT(), pa=[ra.yGZ,ra.mGZ,ra.dGZ,ra.hGZ], pb=[rb.yGZ,rb.mGZ,rb.dGZ,rb.hGZ], out=[];
+pa.forEach(function(x,i){ if(!x) return; pb.forEach(function(y,j){ if(!y) return;
+if(Math.abs(x[0]-y[0])===5) out.push(STEMS[x[0]]+STEMS[y[0]]+" ("+t.pillars[i]+"·"+t.pillars[j]+")");});});
+return out;
+}
+function hpWxComp(ra,rb){
+var t=BZHT(), el=BZT().el, out=[];
+function side(rx,ry,nx,ny){ var miss=[]; for(var e=0;e<5;e++){ if(rx.wx[e]===0&&ry.wx[e]>0) miss.push(el[e]);}
+out.push(nx+" "+t.lacks+" "+(miss.length?miss.join("、"):t.none)+(miss.length?"，"+ny+" "+t.has:""));}
+side(ra,rb,t.personA,t.personB); side(rb,ra,t.personB,t.personA);
+if(ra.wx.indexOf(0)<0&&rb.wx.indexOf(0)<0) return t.full;
+return out.join("；");
+}
+function hpCompareRows(ra,rb){
+var t=BZHT(), combs=hpStemCombs(ra,rb);
+return [[t.dmRel,hpDmRel(ra,rb)],
+[t.dayBr,BRANCHES[ra.dGZ[1]]+" · "+BRANCHES[rb.dGZ[1]]+" — "+hpBranchRels(ra.dGZ[1],rb.dGZ[1]).join("、")],
+[t.yearBr,BRANCHES[ra.yGZ[1]]+" · "+BRANCHES[rb.yGZ[1]]+" — "+hpBranchRels(ra.yGZ[1],rb.yGZ[1]).join("、")],
+[t.wxComp,hpWxComp(ra,rb)],
+[t.stemComb,combs.length?combs.join("；"):t.none]];
+}
+function hpPillarsHtml(r,label){
+var t=BZT(), pillars=[r.yGZ,r.mGZ,r.dGZ,r.hGZ], html='<div class="bz-sec"><p class="bz-sectitle">'+label+" · "+t.dayMaster+" "+gzOf(r.dGZ[0],r.dGZ[1])+" · "+t.el[STEM_EL[r.dGZ[0]]]+'</p></div><div class="bz-chart">';
+pillars.forEach(function(p,i){
+html+='<div class="bz-pillar'+(i===2?" day":"")+'"><div class="bz-pname">'+t.pillars[i]+"</div>";
+if(!p){ html+='<div class="bz-god">—</div><div class="bz-gan" style="color:var(--ink-45)">—</div><div class="bz-zhi" style="color:var(--ink-45)">—</div></div>'; return;}
+html+='<div class="bz-god'+(i===2?" daytag":"")+'">'+(i===2?t.dayMaster:tenGod(r.dGZ[0],p[0]))+"</div>"
++'<div class="bz-gan el'+STEM_EL[p[0]]+'">'+STEMS[p[0]]+"</div>"
++'<div class="bz-zhi el'+BR_EL[p[1]]+'">'+BRANCHES[p[1]]+"</div>"
++(LANG==="zh"?"":'<div class="bz-py">'+pillarPy(p)+"</div>")+"</div>";
+});
+return html+"</div>";
+}
+function renderHepanResult(){
+var t=BZT(), h=BZHT(), ra=bzLast.res, rb=bzLast.hepan.res;
+var html=hpPillarsHtml(ra,h.personA)+hpPillarsHtml(rb,h.personB);
+html+='<div class="bz-sec"><p class="bz-sectitle">'+h.compare+"</p>";
+var rows=hpCompareRows(ra,rb);
+rows.forEach(function(r){ html+='<div class="bz-hp-row"><b>'+r[0]+"</b><span>"+r[1]+"</span></div>";});
+html+='<p class="bz-note">'+h.noteB+"<br>"+t.disclaimer+"</p></div>";
+$("bzBoard").innerHTML=html;
+var lines=[t.copyHead+" "+h.hepan];
+[["A",ra],["B",rb]].forEach(function(x){ var r=x[1];
+lines.push(x[0]+": "+[r.yGZ,r.mGZ,r.dGZ,r.hGZ].map(function(p){return p?gzOf(p[0],p[1]):t.unknown;}).join(" ")+" · "+t.dayMaster+" "+gzOf(r.dGZ[0],r.dGZ[1]));});
+rows.forEach(function(r){ lines.push(r[0]+": "+r[1]);});
+lines.push(t.disclaimer);
+bzCopyText=lines.join("\n");
+$("bzCopyBtn").disabled=false;
+if($("bzChatLog")){ if(bzChatBusy) bzChatInvalidate(); if(bzChat.length) bzChatRender(); else bzChatSeed(); }
+}
+
 function dfc(y,m,d){ var yy=m<=2?y-1:y; var era=Math.floor((yy>=0?yy:yy-399)/400); var yoe=yy-era*400; var mp=(m+9)%12; var doy=Math.floor((153*mp+2)/5)+d-1; var doe=yoe*365+Math.floor(yoe/4)-Math.floor(yoe/100)+doy; return era*146097+doe-719468;}
 function cfd(z){ z+=719468; var era=Math.floor((z>=0?z:z-146096)/146097); var doe=z-era*146097; var yoe=Math.floor((doe-Math.floor(doe/1460)+Math.floor(doe/36524)-Math.floor(doe/146096))/365); var y=yoe+era*400; var doy=doe-(365*yoe+Math.floor(yoe/4)-Math.floor(yoe/100)); var mp=Math.floor((5*doy+2)/153); var d=doy-Math.floor((153*mp+2)/5)+1; var m=mp<10?mp+3:mp-9; if(m<=2)y+=1; return [y,m,d];}
 function jqAbs(year,pos){ return dfc(year,1,1)*86400+parseInt(JQ_STR.substr((year-JQ0)*120+pos*5,5),36);}
@@ -2654,6 +2760,7 @@ function lunarDayName(n){ var u=["","一","二","三","四","五","六","七","�
 function pillarPy(p){ return STEM_PY[p[0]]+" "+BR_PY[p[1]];}
 function renderBaziResult(){
 if(!bzLast) return;
+if(bzLast.hepan){ renderHepanResult(); return;}
 var t=BZT(), r=bzLast.res, L=r.lunar;
 var pillars=[r.yGZ,r.mGZ,r.dGZ,r.hGZ];
 var html="";
@@ -2738,6 +2845,12 @@ $("disclaimerText").textContent=t.disclaimer;
 $("baziSec").setAttribute("aria-label",t.title);
 $("baziResult").setAttribute("aria-label",t.title);
 buildShichenOptions();
+var hp=BZHT();
+if($("bzModeSingle")){ $("bzModeSingle").textContent=hp.single; $("bzModeHepan").textContent=hp.hepan;
+$("bzPersonALabel").textContent=hp.personA; $("bzPersonBLabel").textContent=hp.personB;
+$("bzDateBLabel").textContent=t.dateLabel; $("bzTimeBLabel").textContent=t.timeLabel;
+$("bzTimeUnknownBLabel").textContent=hp.unknownTime; $("bzGenderBLabel").textContent=t.genderLabel;
+$("bzMaleB").textContent=t.male; $("bzFemaleB").textContent=t.female; $("bzNoteB").textContent=hp.noteB; }
 if(bzLast) renderBaziResult();
 }
 function buildShichenOptions(){
@@ -2784,6 +2897,12 @@ $("tabBazi").addEventListener("click",function(){ setMode("bazi");});
 if($("tabVedic")) $("tabVedic").addEventListener("click",function(){ setMode("vedic");});
 $("bzMale").addEventListener("click",function(){ bzGender="M"; $("bzMale").setAttribute("aria-pressed","true"); $("bzFemale").setAttribute("aria-pressed","false");});
 $("bzFemale").addEventListener("click",function(){ bzGender="F"; $("bzFemale").setAttribute("aria-pressed","true"); $("bzMale").setAttribute("aria-pressed","false");});
+if($("bzModeSingle")){
+$("bzModeSingle").addEventListener("click",function(){ bzHepan=false; $("bzModeSingle").setAttribute("aria-pressed","true"); $("bzModeHepan").setAttribute("aria-pressed","false"); $("bzPersonB").hidden=true; $("bzPersonALabel").hidden=true;});
+$("bzModeHepan").addEventListener("click",function(){ bzHepan=true; $("bzModeHepan").setAttribute("aria-pressed","true"); $("bzModeSingle").setAttribute("aria-pressed","false"); $("bzPersonB").hidden=false; $("bzPersonALabel").hidden=false;});
+$("bzMaleB").addEventListener("click",function(){ bzGenderB="M"; $("bzMaleB").setAttribute("aria-pressed","true"); $("bzFemaleB").setAttribute("aria-pressed","false");});
+$("bzFemaleB").addEventListener("click",function(){ bzGenderB="F"; $("bzFemaleB").setAttribute("aria-pressed","true"); $("bzMaleB").setAttribute("aria-pressed","false");});
+}
 $("bzTime").addEventListener("change",function(){
 if(!this.value) return;
 var h=parseInt(this.value.split(":")[0],10);
@@ -2839,8 +2958,18 @@ absUTC=ts.absSec;
 if(minute!==null){ cy=ts.y; cmo=ts.mo; cd=ts.d; cmin=Math.round(ts.minute); }
 corr={place:loc.place||"",lat:loc.lat,lon:loc.lon,tzOff:tzv.off,tzEst:tzv.est,iana:tzv.iana||"",corrMin:Math.round(ts.corrMin),cy:cy,cmo:cmo,cd:cd,cmin:(minute===null?null:Math.round(ts.minute))};
 }
+var hepan=null;
+if(bzHepan){
+var dvB=$("bzDateB").value;
+if(!dvB){ err.textContent=BZHT().errDateB; err.hidden=false; return;}
+var pB=dvB.split("-"), yB=parseInt(pB[0],10), moB=parseInt(pB[1],10), dB=parseInt(pB[2],10);
+if(!(yB>=1900&&yB<=2050)){ err.textContent=t.errRange; err.hidden=false; return;}
+var minuteB=null, tvB=$("bzTimeB").value;
+if(tvB&&!$("bzTimeUnknownB").checked){ var tpB=tvB.split(":"); minuteB=parseInt(tpB[0],10)*60+parseInt(tpB[1],10);}
+hepan={y:yB,mo:moB,d:dB,minute:minuteB,gender:bzGenderB,res:computeChart(yB,moB,dB,minuteB,bzGenderB,null)};
+}
 var res=computeChart(cy,cmo,cd,cmin,bzGender,absUTC);
-bzLast={y:y,mo:mo,d:d,minute:minute,source:source,gender:bzGender,res:res,corr:corr};
+bzLast={y:y,mo:mo,d:d,minute:minute,source:source,gender:bzGender,res:res,corr:corr,hepan:hepan};
 bzChat=[];
 $("baziResult").hidden=false;
 renderBaziResult();
@@ -2893,6 +3022,16 @@ if(sb) sb.disabled=false;
 }
 function bzChartPayload(){
 var tt=BZT(), r=bzLast.res;
+if(bzLast.hepan){ var rb=bzLast.hepan.res;
+function hpOne(rr,g,yy,mm,dd){ return {dayMaster:gzOf(rr.dGZ[0],rr.dGZ[1]),
+pillars:[rr.yGZ,rr.mGZ,rr.dGZ,rr.hGZ].map(function(p){return p?gzOf(p[0],p[1]):null;}),
+elements:[0,1,2,3,4].map(function(e){return tt.el[e]+" "+rr.wx[e];}).join(" · "),
+gender:g,birth:yy+"-"+pad2(mm)+"-"+pad2(dd)};}
+return {synastry:true,dayMaster:gzOf(r.dGZ[0],r.dGZ[1]),
+pillars:[r.yGZ,r.mGZ,r.dGZ,r.hGZ].map(function(p){return p?gzOf(p[0],p[1]):null;}),
+personA:hpOne(r,bzLast.gender,bzLast.y,bzLast.mo,bzLast.d),
+personB:hpOne(rb,bzLast.hepan.gender,bzLast.hepan.y,bzLast.hepan.mo,bzLast.hepan.d),
+comparison:hpCompareRows(r,rb).map(function(x){return x[0]+": "+x[1];}).join("\n")};}
 return {dayMaster:gzOf(r.dGZ[0],r.dGZ[1]),
 pillars:[r.yGZ,r.mGZ,r.dGZ,r.hGZ].map(function(p){return p?gzOf(p[0],p[1]):null;}),
 elements:[0,1,2,3,4].map(function(e){return tt.el[e]+" "+r.wx[e];}).join(" · "),
@@ -2910,7 +3049,7 @@ log.appendChild(d);
 });
 }
 function bzChatSeed(){
-bzChat=[{role:"assistant",content:BZT().chatGreet}];
+bzChat=[{role:"assistant",content:(bzLast&&bzLast.hepan)?BZHT().greet:BZT().chatGreet}];
 bzChatRender();
 }
 function bzChatSend(){
