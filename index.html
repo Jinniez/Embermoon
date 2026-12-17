@@ -6661,6 +6661,13 @@ window.__ember={enter:enterMentor,bring:bring};
 <style>
 /* ===== 第一步增量：首页分流 / 我的四标签 / 推荐问题 / 订阅披露 ===== */
 .guide-box{max-width:640px;margin:16px auto 0;border-top:1px solid var(--line-accent);padding-top:16px}
+/* NPC 小精灵：左上角漂浮，点开才是引导面板 */
+.npc-sprite{position:fixed;top:14px;left:14px;z-index:60;display:flex;align-items:flex-start;gap:6px;border:0;background:transparent;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.npc-body{width:46px;height:46px;filter:drop-shadow(0 4px 10px rgba(120,90,180,.35));animation:npcFloat 3.2s ease-in-out infinite}
+@keyframes npcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.npc-bubble{margin-top:2px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:14px 14px 14px 4px;box-shadow:0 3px 12px rgba(90,70,140,.18);white-space:nowrap;animation:npcFloat 3.2s ease-in-out .4s infinite}
+.guide-box.npc-panel{position:fixed;top:72px;left:14px;z-index:59;width:min(340px,calc(100vw - 28px));max-height:calc(100vh - 96px);overflow-y:auto;background:rgba(255,252,248,.97);border:1px solid var(--line-accent);border-radius:18px;box-shadow:0 14px 40px rgba(90,70,140,.25);margin:0;padding:16px 18px}
+@media (prefers-reduced-motion: reduce){.npc-body,.npc-bubble{animation:none}}
 .guide-btns{display:flex;gap:10px}
 .guide-btns .btn{flex:1 1 0}
 /* hidden 必须真的藏住：.guide-btns 的 display:flex、.guide-redo 的 display:block
@@ -6816,8 +6823,14 @@ box.innerHTML='<div class="guide-btns" id="guideStart"><button type="button" cla
 +'<div class="guide-wiz" id="guideWiz" hidden><div id="gwStep1"><p class="guide-q" id="gwQ1"></p><div class="guide-opts" id="gwOpts1"></div></div>'
 +'<div id="gwStep2" hidden><p class="guide-q" id="gwQ2"></p><div class="guide-opts" id="gwOpts2"></div></div>'
 +'<div class="guide-rec" id="gwRec" hidden><p class="gr-tool" id="gwRecName"></p><p class="gr-why" id="gwRecWhy"></p><div class="guide-btns"><button type="button" class="btn primary" id="gwGo"></button></div><button type="button" class="guide-swap" id="gwSwap"></button></div></div>';
-var anchor=home.querySelector(".home-cards");
-home.insertBefore(box,anchor);
+box.className="guide-box npc-panel"; box.hidden=true;
+document.body.appendChild(box);
+var npc=document.createElement("button"); npc.type="button"; npc.className="npc-sprite"; npc.id="npcSprite";
+npc.setAttribute("aria-label","Ember");
+npc.innerHTML='<svg class="npc-body" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="npcG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b79ced"/><stop offset=".55" stop-color="#f2a7c3"/><stop offset="1" stop-color="#f6c177"/></linearGradient></defs><path d="M44 6a24 24 0 1 0 14 34A27 27 0 0 1 44 6z" fill="url(#npcG)"/><circle cx="26" cy="30" r="2.6" fill="#3d3358"/><circle cx="38" cy="30" r="2.6" fill="#3d3358"/><path d="M27 39q5 4 10 0" stroke="#3d3358" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="36" r="3.4" fill="rgba(242,167,195,.65)"/><circle cx="44" cy="36" r="3.4" fill="rgba(242,167,195,.65)"/><path d="M52 12l1.6 4.4L58 18l-4.4 1.6L52 24l-1.6-4.4L46 18l4.4-1.6z" fill="#f6c177"/></svg><span class="npc-bubble" id="npcBubble">…</span>';
+document.body.appendChild(npc);
+try{ if(!LS("embermoon_seen")){ var nb=$("npcBubble"); if(nb) nb.textContent=(lang()==="zh"?"不知道选哪个？问我":(lang()==="es"?"¿No sabes por dónde empezar?":"Not sure where to start?")); } }catch(e){}
+npc.addEventListener("click",function(){ box.hidden=!box.hidden; var nb=$("npcBubble"); if(nb) nb.textContent="…"; if(!box.hidden) renderGuideTexts(); });
 var picks=document.createElement("div"); picks.className="learn-picks"; picks.id="learnPicks";
 picks.innerHTML='<p id="lpTitle"></p><div class="lp-row"><button type="button" class="lp-btn" data-learn="tarot"></button><button type="button" class="lp-btn" data-learn="bazi"></button><button type="button" class="lp-btn" data-learn="vedic"></button></div>';
 home.appendChild(picks);
