@@ -6850,7 +6850,7 @@ var picks=document.createElement("div"); picks.className="learn-picks"; picks.id
 picks.innerHTML='<p id="lpTitle"></p><div class="lp-row"><button type="button" class="lp-btn" data-learn="tarot"></button><button type="button" class="lp-btn" data-learn="bazi"></button><button type="button" class="lp-btn" data-learn="vedic"></button></div>';
 home.appendChild(picks);
 picks.querySelectorAll(".lp-btn").forEach(function(b){ b.addEventListener("click",function(){ try{ setMode("learn"); openLearnArticle(b.getAttribute("data-learn")); }catch(e){} }); });
-$("btnHelp").addEventListener("click",function(){ track("click_help_me_choose"); $("guideWiz").hidden=false; $("gwStep1").hidden=false; $("gwStep2").hidden=true; $("gwRec").hidden=true; renderGuideTexts(); });
+$("btnHelp").addEventListener("click",function(){ track("click_help_me_choose"); $("guideStart").hidden=true; $("guideWiz").hidden=false; $("gwStep1").hidden=false; $("gwStep2").hidden=true; $("gwRec").hidden=true; renderGuideTexts(); });
 $("btnSelf").addEventListener("click",function(){ track("click_self_explore"); box.hidden=true; var c=home.querySelector(".home-cards"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); });
 $("guideRedo").addEventListener("click",function(){ $("guideStart").hidden=false; $("welcomeBar").hidden=true; $("guideRedo").hidden=true; $("guideWiz").hidden=false; $("gwStep1").hidden=false; $("gwStep2").hidden=true; $("gwRec").hidden=true; renderGuideTexts(); });
 $("wbCont").addEventListener("click",function(){ if(window.__ember) window.__ember.enter(); });
@@ -6897,12 +6897,13 @@ else { $("guideStart").hidden=false; $("welcomeBar").hidden=true; $("guideRedo")
 function pickIntent(key){
 guideState.intent=key; guideState.style=null; guideState.recIdx=0;
 track("guide_option",{step:1,choice:key});
-if(key==="specific"||key==="newbie"){ showRec(); return; }
+$("gwStep1").hidden=true;
+if(key==="specific"||key==="newbie"){ $("gwStep2").hidden=true; showRec(); return; }
 $("gwStep2").hidden=false; $("gwRec").hidden=true;
 $("gwStep2").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function pickStyle(key){
-guideState.style=key; guideState.recIdx=0;
+guideState.style=key; guideState.recIdx=0; $("gwStep2").hidden=true;
 track("guide_option",{step:2,choice:key});
 showRec();
 }
@@ -6911,7 +6912,7 @@ var recs=recsFor(guideState.intent,guideState.style), r=recs[guideState.recIdx%r
 guideState.rec=r;
 $("gwRecName").textContent=r.name; $("gwRecWhy").textContent=r.why;
 var alt=$("gwAlt"); if(!alt){ alt=document.createElement("div"); alt.id="gwAlt"; $("gwRec").appendChild(alt); }
-alt.innerHTML=""; recs.forEach(function(rr,idx){ if(idx===guideState.recIdx%recs.length) return; var b=document.createElement("button"); b.type="button"; b.className="guide-opt"; b.textContent=(lang()==="zh"?"也可以用：":(lang()==="es"?"También: ":"Or: "))+rr.name; b.addEventListener("click",function(){ guideState.recIdx=idx; showRec(); }); alt.appendChild(b); });
+alt.innerHTML=""; recs.forEach(function(rr,idx){ if(idx===guideState.recIdx%recs.length) return; var b=document.createElement("button"); b.type="button"; b.className="guide-opt"; b.textContent=(lang()==="zh"?"也可以用：":(lang()==="es"?"También: ":"Or: "))+rr.name; b.addEventListener("click",function(){ guideState.recIdx=idx; guideState.rec=recs[idx]; goRec(); }); alt.appendChild(b); });
 $("gwSwap").hidden=true;
 $("gwRec").hidden=false;
 $("gwRec").scrollIntoView({behavior:"smooth",block:"nearest"});
