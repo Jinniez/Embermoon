@@ -6674,7 +6674,7 @@ window.__ember={enter:enterMentor,bring:bring};
 .npc-panel .guide-opt:hover{color:var(--accent)}
 .npc-panel .guide-wiz{margin-top:6px}
 .npc-panel .welcome-bar p{line-height:1.45}
-.npc-panel .guide-btns{margin-bottom:2px}
+.npc-panel .guide-btns{display:flex;flex-direction:column;gap:8px;margin-bottom:2px}
 .npc-panel .guide-btns .btn{font-size:13.5px;padding:10px 0}
 .npc-panel .gr-tool{font-size:16px;font-weight:700}
 .npc-wing-l{transform-origin:30px 34px;animation:npcFlapL .9s ease-in-out infinite}
@@ -6769,7 +6769,7 @@ if(days>=7&&!LS("embermoon_ret7")){ LS("embermoon_ret7","1"); track("mentor_retu
 })();
 /* ---------- 文案 ---------- */
 var X={
-zh:{help:"帮我选",self:"我自己逛",redo:"重新引导",welcome:"欢迎回来",cont:"继续上次对话",newChart:"新排一张盘",left:function(n){return "今日导师还剩 "+n+" 句";},leftNone:"导师还记得你上次说的，明天零点后继续",q1:"你想问什么？",q2:"你更熟悉哪种风格？",
+zh:{help:"帮我选",self:"和 Ember 聊聊",redo:"重新引导",welcome:"欢迎回来",cont:"继续上次对话",newChart:"新排一张盘",left:function(n){return "今日导师还剩 "+n+" 句";},leftNone:"导师还记得你上次说的，明天零点后继续",q1:"你想问什么？",q2:"你更熟悉哪种风格？",
 intents:[["self","了解我自己 / 性格天赋"],["love","感情"],["person","和某个人"],["fortune","最近一段时间的运势"],["specific","今天有个具体问题"],["newbie","我完全不懂，想先看看"]],
 styles:[["western","西方星座"],["chinese","中国传统（八字、卦）"],["vedic","印度占星"],["any","不知道 / 都行"]],
 recWhy:{self:"先看一张完整的你：本命盘把性格、天赋和人生主题一次摊开。",selfBazi:"八字从日主和五行看你的底色与天赋，适合长期了解自己。",selfVedic:"印占本命盘看上升与九曜，适合从另一个传统认识自己。",fortune:"行运看的是这段时间什么在被触发，正对“最近怎么样”。",fortuneBazi:"八字结合大运流年看近期节奏，适合问一段时间的变化。",fortuneVedic:"印占大运看你正走哪一步运，适合问近期阶段主题。",love:"合盘把两个人的盘叠在一起看互动，比单盘更对题。",loveBazi:"八字合看两个人的五行互补与冲突点。",loveVedic:"印占本命盘先看你自己的感情模式。",person:"合盘专为“两个人”而设，直接看你们的互动与卡点。",specific:"具体问题用塔罗最直接：一事一问，牌面给方向。",specificLiuyao:"六爻也是一事一问：摇卦看这件事的应期与吉凶，适合想换个角度再看同一个问题。",newbie:"先看手册新手篇，十分钟弄懂每个系统在看什么，再选不迟。",newbieTarot:"塔罗不用填出生信息，抽一张牌就能先感受一下占卜是怎么回事。"},
@@ -6779,7 +6779,7 @@ subDisc:"价格与周期：月度 $9.99/月 · 季度 $24.99/季 · 年度 $79.9
 acctLang:"界面语言",acctLangNote:"点页面右上角可切换 中文 / English / Español",authNote:"登录后可以保存记录、使用导师 Ember——导师会记住你的盘和你说过的事。排盘工具不需要登录也能用。",detailMentor:"带去和导师继续聊",
 recqTitle:"推荐问题 · 点一个直接问导师",recqNote:"和导师页是同一个 Ember、同一段对话，共用每天 5 句。盘已经自动挂上了，直接问。",arcHint:"合盘的对象不用单独建档：在合盘工具里填对方的出生信息排盘，Ember 会自动看到，按合盘接着聊。你在对话里说过的事会记进上面的档案，每条都能删除。",picksTitle:"手册精选",
 toolNames:{westernNatal:"西占 · 本命盘",westernSyn:"西占 · 合盘",westernTra:"西占 · 行运",bazi:"八字",vedic:"印占 · 本命盘",vedicDasha:"印占 · 大运",tarot:"塔罗",liuyao:"六爻",learn:"手册 · 新手篇"}},
-en:{help:"Help me choose",self:"I'll browse myself",redo:"Restart the guide",welcome:"Welcome back",cont:"Continue with Ember",newChart:"Cast a new chart",left:function(n){return n+" mentor messages left today";},leftNone:"Ember remembers you — we continue after midnight",q1:"What would you like to ask?",q2:"Which style feels more familiar?",
+en:{help:"Help me choose",self:"Chat with Ember",redo:"Restart the guide",welcome:"Welcome back",cont:"Continue with Ember",newChart:"Cast a new chart",left:function(n){return n+" mentor messages left today";},leftNone:"Ember remembers you — we continue after midnight",q1:"What would you like to ask?",q2:"Which style feels more familiar?",
 intents:[["self","Myself / character & talents"],["love","Love"],["person","Me and someone"],["fortune","My luck lately"],["specific","A specific question today"],["newbie","I know nothing — just looking"]],
 styles:[["western","Western astrology"],["chinese","Chinese tradition (BaZi, hexagrams)"],["vedic","Vedic astrology"],["any","Not sure / any"]],
 recWhy:{self:"Start with the whole picture of you: a natal chart lays out character, talents and life themes at once.",selfBazi:"BaZi reads your core and talents from the day master and five elements — good for long-term self-knowledge.",selfVedic:"A Vedic natal chart reads your rising sign and nine grahas — another tradition's view of you.",fortune:"Transits show what is being triggered right now — exactly 'how are things lately'.",fortuneBazi:"BaZi with luck pillars and the current year reads your near-term rhythm.",fortuneVedic:"Vedic dasha shows which life period you are walking through now.",love:"Synastry overlays two charts to read the interaction — more on-topic than a single chart.",loveBazi:"BaZi compares two people's elemental fit and friction points.",loveVedic:"A Vedic natal chart first shows your own pattern in love.",person:"Synastry is built for two people: your interaction and sticking points, directly.",specific:"For one concrete question, tarot is most direct: one question, one spread, a direction.",specificLiuyao:"Liu Yao also answers one question at a time: cast the coins to read timing and outcome — a second angle on the same question.",newbie:"Start with the beginner's guide — ten minutes to see what each system does, then choose.",newbieTarot:"Tarot needs no birth details — draw a card and get a first feel for how a reading works."},
@@ -6789,7 +6789,7 @@ subDisc:"Prices & periods: $9.99/month · $24.99/quarter · $79.99/year (about $
 acctLang:"Interface language",acctLangNote:"Use the switcher at the top right: 中文 / English / Español",authNote:"Sign in to save records and use Ember, your mentor — Ember remembers your charts and what you have shared. Chart tools work without an account.",detailMentor:"Continue with Ember",
 recqTitle:"Suggested questions · tap one to ask Ember",recqNote:"This is the same Ember and the same conversation as the mentor page, sharing the 5 free messages a day. You can also tap “Bring to Ember” below any result.",arcHint:"You do not need a separate profile for a synastry partner: enter their birth details in the synastry tool, cast the chart, then tap “Bring to Ember”. Things you say in conversation are kept in the archive above, and each item can be deleted.",picksTitle:"From the guide",
 toolNames:{westernNatal:"Western · Natal Chart",westernSyn:"Western · Synastry",westernTra:"Western · Transits",bazi:"BaZi",vedic:"Vedic · Natal Chart",vedicDasha:"Vedic · Dasha",tarot:"Tarot",liuyao:"Liu Yao",learn:"Guide · Beginner's Chapter"}},
-es:{help:"Ayúdame a elegir",self:"Exploro por mi cuenta",redo:"Reiniciar la guía",welcome:"Bienvenido de nuevo",cont:"Seguir con Ember",newChart:"Levantar una carta nueva",left:function(n){return "Te quedan "+n+" mensajes con Ember hoy";},leftNone:"Ember te recuerda; seguimos después de medianoche",q1:"¿Qué quieres preguntar?",q2:"¿Qué estilo te resulta más familiar?",
+es:{help:"Ayúdame a elegir",self:"Hablar con Ember",redo:"Reiniciar la guía",welcome:"Bienvenido de nuevo",cont:"Seguir con Ember",newChart:"Levantar una carta nueva",left:function(n){return "Te quedan "+n+" mensajes con Ember hoy";},leftNone:"Ember te recuerda; seguimos después de medianoche",q1:"¿Qué quieres preguntar?",q2:"¿Qué estilo te resulta más familiar?",
 intents:[["self","Conocerme / carácter y talentos"],["love","Amor"],["person","Yo y otra persona"],["fortune","Mi suerte últimamente"],["specific","Una pregunta concreta de hoy"],["newbie","No sé nada, solo quiero mirar"]],
 styles:[["western","Astrología occidental"],["chinese","Tradición china (BaZi, hexagramas)"],["vedic","Astrología védica"],["any","No sé / cualquiera"]],
 recWhy:{self:"Empieza con tu retrato completo: la carta natal muestra carácter, talentos y temas de vida a la vez.",selfBazi:"El BaZi lee tu base y tus talentos desde el maestro del día y los cinco elementos.",selfVedic:"La carta natal védica lee tu ascendente y los nueve grahas: otra mirada sobre ti.",fortune:"Los tránsitos muestran qué se está activando ahora: justo «cómo va todo últimamente».",fortuneBazi:"El BaZi con ciclos de suerte y el año actual lee tu ritmo a corto plazo.",fortuneVedic:"El dasha védico muestra qué etapa de vida estás atravesando.",love:"La sinastría superpone dos cartas para leer la interacción: más al tema que una sola carta.",loveBazi:"El BaZi compara el encaje elemental y los puntos de fricción entre dos personas.",loveVedic:"La carta natal védica muestra primero tu propio patrón en el amor.",person:"La sinastría está hecha para dos personas: vuestra interacción y vuestros bloqueos, directamente.",specific:"Para una pregunta concreta, el tarot es lo más directo: una pregunta, una tirada, una dirección.",specificLiuyao:"Liu Yao también responde una pregunta a la vez: lanza las monedas para leer el momento y el resultado, otro ángulo sobre la misma pregunta.",newbie:"Empieza por la guía para principiantes: diez minutos para ver qué hace cada sistema.",newbieTarot:"El tarot no pide datos de nacimiento: saca una carta y siente cómo funciona una lectura."},
@@ -6845,13 +6845,13 @@ npc.innerHTML='<img class="npc-body" src="data:image/png;base64,iVBORw0KGgoAAAAN
 document.body.appendChild(npc);
 try{ if(!LS("embermoon_seen")){ var nb=$("npcBubble"); if(nb) nb.textContent=(lang()==="zh"?"不知道选哪个？问我":(lang()==="es"?"¿No sabes por dónde empezar?":"Not sure where to start?")); } }catch(e){}
 document.addEventListener("click",function(e){ if(!box.hidden&&!box.contains(e.target)&&!npc.contains(e.target)) box.hidden=true; });
-npc.addEventListener("click",function(e){ e.stopPropagation(); box.hidden=!box.hidden; var nb=$("npcBubble"); if(nb) nb.textContent="…"; if(!box.hidden) renderGuideTexts(); });
+npc.addEventListener("click",function(e){ e.stopPropagation(); box.hidden=!box.hidden; var nb=$("npcBubble"); if(nb) nb.textContent="…"; if(!box.hidden){ $("guideStart").hidden=false; $("welcomeBar").hidden=true; $("guideRedo").hidden=true; $("guideWiz").hidden=true; renderGuideTexts(); } });
 var picks=document.createElement("div"); picks.className="learn-picks"; picks.id="learnPicks";
 picks.innerHTML='<p id="lpTitle"></p><div class="lp-row"><button type="button" class="lp-btn" data-learn="tarot"></button><button type="button" class="lp-btn" data-learn="bazi"></button><button type="button" class="lp-btn" data-learn="vedic"></button></div>';
 home.appendChild(picks);
 picks.querySelectorAll(".lp-btn").forEach(function(b){ b.addEventListener("click",function(){ try{ setMode("learn"); openLearnArticle(b.getAttribute("data-learn")); }catch(e){} }); });
 $("btnHelp").addEventListener("click",function(){ track("click_help_me_choose"); $("guideStart").hidden=true; $("guideWiz").hidden=false; $("gwStep1").hidden=false; $("gwStep2").hidden=true; $("gwRec").hidden=true; renderGuideTexts(); });
-$("btnSelf").addEventListener("click",function(){ track("click_self_explore"); box.hidden=true; var c=home.querySelector(".home-cards"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); });
+$("btnSelf").addEventListener("click",function(){ track("click_chat_ember"); box.hidden=true; try{ setMode("mentor"); }catch(e){} window.scrollTo({top:0,behavior:"smooth"}); });
 $("guideRedo").addEventListener("click",function(){ $("guideStart").hidden=false; $("welcomeBar").hidden=true; $("guideRedo").hidden=true; $("guideWiz").hidden=false; $("gwStep1").hidden=false; $("gwStep2").hidden=true; $("gwRec").hidden=true; renderGuideTexts(); });
 $("wbCont").addEventListener("click",function(){ if(window.__ember) window.__ember.enter(); });
 $("wbNew").addEventListener("click",function(){ var c=home.querySelector(".home-cards"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); });
@@ -6889,6 +6889,7 @@ function refreshHomeMode(){
 if(!$("guideStart")) return;
 var wiz=$("guideWiz");
 if(wiz&&!wiz.hidden) return;
+var gb=$("guideBox"); if(gb&&!gb.hidden) return;
 if(homeReturning===null){ homeReturning=!!LS("embermoon_guided")||isLoggedIn(); LS("embermoon_seen","1"); }
 var returning=homeReturning||!!LS("embermoon_guided")||isLoggedIn();
 if(returning){ $("guideStart").hidden=true; $("welcomeBar").hidden=false; $("guideRedo").hidden=false; var l=quotaLeft(); $("wbLeft").textContent=l<0?"":(l>0?t().left(l):t().leftNone); }
