@@ -215,7 +215,7 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .bz-form{display:flex;flex-direction:column;gap:16px}
 .bz-field{display:block}
 .bz-flabel{display:block;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.06em;margin:0 0 7px}
-.bz-field input[type="date"],.bz-field input[type="time"],.bz-field select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb, var(--accent) 5%, transparent);color:var(--ink);padding:0 13px;font-size:16px;font-family:inherit}
+.bz-field input[type="date"],.bz-field input[type="time"],.bz-field input[type="text"],.bz-field select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb, var(--accent) 5%, transparent);color:var(--ink);padding:0 13px;font-size:16px;font-family:inherit}
 .bz-field input:focus,.bz-field select:focus{outline:2px solid var(--accent);outline-offset:1px}
 .bz-timerow{display:flex;gap:10px}
 .bz-timerow select{flex:1.2 1 0;min-width:0}
@@ -904,6 +904,11 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 </div>
 </div>
 <p class="bz-flabel" id="bzPersonALabel" hidden>甲</p>
+<div class="bz-field" id="bzProfileAWrap">
+<label class="bz-flabel" id="bzProfileALabel" for="bzProfileA">选择档案</label>
+<select id="bzProfileA"></select>
+<p class="bz-hint" id="bzProfileAHint"></p>
+</div>
 <div class="bz-field">
 <label class="bz-flabel" id="bzDateLabel" for="bzDate">出生日期（公历）</label>
 <input type="date" id="bzDate" min="1900-01-01" max="2050-12-31">
@@ -946,6 +951,11 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <p class="bz-hint citystatus" id="bzCityStatus"></p>
 <div id="bzPersonB" hidden>
 <p class="bz-flabel" id="bzPersonBLabel">乙</p>
+<div class="bz-field">
+<label class="bz-flabel" id="bzProfileBLabel" for="bzProfileB">选择档案</label>
+<select id="bzProfileB"></select>
+<p class="bz-hint" id="bzProfileBHint"></p>
+</div>
 <div class="bz-field">
 <label class="bz-flabel" id="bzDateBLabel" for="bzDateB">出生日期（公历）</label>
 <input type="date" id="bzDateB" min="1900-01-01" max="2050-12-31">
@@ -1407,6 +1417,41 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <button class="btn" id="mineLogoutBtn" type="button">退出登录</button>
 </div>
 <p class="bz-hint" id="mineProfileMsg"></p>
+<div id="minePeople">
+<p class="bz-sectitle" id="minePeopleTitle" style="margin-top:26px">档案</p>
+<p class="bz-note" id="minePeopleHint">存好家人朋友的出生信息，八字合盘时直接选。档案保存在这台设备上。</p>
+<div id="minePeopleList"></div>
+<div class="bz-form" style="margin-top:14px">
+<label class="bz-field">
+<span class="bz-flabel" id="minePersonNameLabel">名字</span>
+<input type="text" id="minePersonName" autocomplete="off">
+</label>
+<label class="bz-field">
+<span class="bz-flabel" id="minePersonDateLabel">出生日期</span>
+<input type="date" id="minePersonDate" min="1900-01-01" max="2050-12-31">
+</label>
+<label class="bz-field">
+<span class="bz-flabel" id="minePersonTimeLabel">出生时间（可不填）</span>
+<input type="time" id="minePersonTime">
+</label>
+<label class="bz-field">
+<span class="bz-flabel" id="minePersonPlaceLabel">出生地（城市，可不填）</span>
+<input type="text" id="minePersonPlace" list="cityList" autocomplete="off">
+</label>
+<div class="bz-field">
+<span class="bz-flabel" id="minePersonGenderLabel">性别</span>
+<div class="bz-gender" role="group" aria-label="性别">
+<button type="button" class="bz-gbtn" id="minePersonMale" aria-pressed="true">男</button>
+<button type="button" class="bz-gbtn" id="minePersonFemale" aria-pressed="false">女</button>
+</div>
+</div>
+</div>
+<div class="drawbar">
+<button class="btn primary" id="minePersonSaveBtn" type="button">保存档案</button>
+<button class="btn" id="minePersonCancelBtn" type="button" hidden>取消编辑</button>
+</div>
+<p class="bz-hint" id="minePersonMsg"></p>
+</div>
 <p class="bz-sectitle" id="mineSavedTitle" style="margin-top:26px">我保存的记录</p>
 <p class="bz-note" id="mineSavedHint">最多 50 条，满了自动删最旧的。</p>
 <div id="mineList"></div>
@@ -2628,12 +2673,150 @@ copyHead:"[EMBERMOON Carta BaZi]"}
 function BZT(){ return BZ[LANG];}
 /* ===== 八字合盘 ===== */
 var BZHP={
-zh:{single:"单盘",hepan:"合盘",personA:"甲",personB:"乙",unknownTime:"不知道时间",noteB:"乙的盘按输入时间直接排，不做出生地真太阳时校正。",compare:"合盘对照",dmRel:"日主五行",dayBr:"日支（夫妻宫）",yearBr:"年支",wxComp:"五行互补",stemComb:"天干五合",none:"无",noRel:"无特殊合冲刑害",same:"同",selfXing:"自刑",liuhe:"六合",chong:"冲",xing:"刑",hai:"害",po:"破",genAB:"甲生日主乙",genBA:"乙生日主甲",ctlAB:"甲克日主乙",ctlBA:"乙克日主甲",sameEl:"同五行",lacks:"缺",has:"有",full:"五行俱全",greet:"我是 Ember。两张合盘我都看到了，你想先问哪方面？",errDateB:"请先选择乙的出生日期。"},
-en:{single:"Single",hepan:"Synastry",personA:"Person A",personB:"Person B",unknownTime:"Time unknown",noteB:"Person B's chart uses the time as entered, with no birthplace solar-time correction.",compare:"Synastry Comparison",dmRel:"Day-master elements",dayBr:"Day branches (spouse palace)",yearBr:"Year branches",wxComp:"Element complementarity",stemComb:"Stem combinations",none:"None",noRel:"No special relation",same:"Same branch",selfXing:"Self-punishment",liuhe:"Six Harmony",chong:"Clash",xing:"Punishment",hai:"Harm",po:"Break",genAB:"A generates B",genBA:"B generates A",ctlAB:"A controls B",ctlBA:"B controls A",sameEl:"Same element",lacks:"lacks",has:"has",full:"All five present",greet:"I've seen both charts — what would you like to ask first?",errDateB:"Please choose Person B's birth date first."},
-es:{single:"Individual",hepan:"Sinastría",personA:"Persona A",personB:"Persona B",unknownTime:"Hora desconocida",noteB:"La carta de B usa la hora tal como se introdujo, sin corrección solar por lugar de nacimiento.",compare:"Comparación de Sinastría",dmRel:"Elementos del Señor del Día",dayBr:"Ramas del día (palacio del cónyuge)",yearBr:"Ramas del año",wxComp:"Complementariedad de elementos",stemComb:"Combinaciones de troncos",none:"Ninguna",noRel:"Sin relación especial",same:"Misma rama",selfXing:"Autocastigo",liuhe:"Armonía Seis",chong:"Choque",xing:"Castigo",hai:"Daño",po:"Ruptura",genAB:"A genera a B",genBA:"B genera a A",ctlAB:"A controla a B",ctlBA:"B controla a A",sameEl:"Mismo elemento",lacks:"carece de",has:"tiene",full:"Los cinco presentes",greet:"Ya vi ambas cartas, ¿qué quieres preguntar primero?",errDateB:"Elige primero la fecha de nacimiento de la Persona B."}
+zh:{single:"单盘",hepan:"合盘",personA:"甲",personB:"乙",unknownTime:"不知道时间",noteB:"乙的盘按输入时间直接排，不做出生地真太阳时校正。",compare:"合盘对照",dmRel:"日主五行",dayBr:"日支（夫妻宫）",yearBr:"年支",wxComp:"五行互补",stemComb:"天干五合",none:"无",noRel:"无特殊合冲刑害",same:"同",selfXing:"自刑",liuhe:"六合",chong:"冲",xing:"刑",hai:"害",po:"破",genAB:"甲生日主乙",genBA:"乙生日主甲",ctlAB:"甲克日主乙",ctlBA:"乙克日主甲",sameEl:"同五行",lacks:"缺",has:"有",full:"五行俱全",greet:"我是 Ember。两张合盘我都看到了，你想先问哪方面？",errDateB:"请先选择乙的出生日期。",pickProfile:"选择档案",manual:"手动填写",myProfile:"我的档案",noProfiles:"还没有档案。去「我的」里存好家人朋友的出生信息，合盘时直接选。",peopleTitle:"档案",peopleHint:"存好家人朋友的出生信息，八字合盘时直接选。档案保存在这台设备上。",personName:"名字",personDate:"出生日期",personTime:"出生时间（可不填）",savePerson:"保存档案",editPerson:"编辑",cancelEdit:"取消编辑",delPerson:"删除",peopleEmpty:"还没有档案。在下面填好名字和出生日期，点保存。",personNeed:"名字和出生日期都要填。",personSaved:"档案已保存。",personPlace:"出生地（城市，可不填）",personDeleted:"档案已删除。"},
+en:{single:"Single",hepan:"Synastry",personA:"Person A",personB:"Person B",unknownTime:"Time unknown",noteB:"Person B's chart uses the time as entered, with no birthplace solar-time correction.",compare:"Synastry Comparison",dmRel:"Day-master elements",dayBr:"Day branches (spouse palace)",yearBr:"Year branches",wxComp:"Element complementarity",stemComb:"Stem combinations",none:"None",noRel:"No special relation",same:"Same branch",selfXing:"Self-punishment",liuhe:"Six Harmony",chong:"Clash",xing:"Punishment",hai:"Harm",po:"Break",genAB:"A generates B",genBA:"B generates A",ctlAB:"A controls B",ctlBA:"B controls A",sameEl:"Same element",lacks:"lacks",has:"has",full:"All five present",greet:"I've seen both charts — what would you like to ask first?",errDateB:"Please choose Person B's birth date first.",pickProfile:"Choose a profile",manual:"Enter manually",myProfile:"My profile",noProfiles:"No profiles yet. Save family or friends' birth details under Mine, then pick them here.",peopleTitle:"Profiles",peopleHint:"Save family and friends' birth details and pick them in BaZi synastry. Profiles are stored on this device.",personName:"Name",personDate:"Birth date",personTime:"Birth time (optional)",savePerson:"Save profile",editPerson:"Edit",cancelEdit:"Cancel edit",delPerson:"Delete",peopleEmpty:"No profiles yet. Fill in a name and birth date below, then save.",personNeed:"Name and birth date are both required.",personSaved:"Profile saved.",personPlace:"Birthplace (city, optional)",personDeleted:"Profile deleted."},
+es:{single:"Individual",hepan:"Sinastría",personA:"Persona A",personB:"Persona B",unknownTime:"Hora desconocida",noteB:"La carta de B usa la hora tal como se introdujo, sin corrección solar por lugar de nacimiento.",compare:"Comparación de Sinastría",dmRel:"Elementos del Señor del Día",dayBr:"Ramas del día (palacio del cónyuge)",yearBr:"Ramas del año",wxComp:"Complementariedad de elementos",stemComb:"Combinaciones de troncos",none:"Ninguna",noRel:"Sin relación especial",same:"Misma rama",selfXing:"Autocastigo",liuhe:"Armonía Seis",chong:"Choque",xing:"Castigo",hai:"Daño",po:"Ruptura",genAB:"A genera a B",genBA:"B genera a A",ctlAB:"A controla a B",ctlBA:"B controla a A",sameEl:"Mismo elemento",lacks:"carece de",has:"tiene",full:"Los cinco presentes",greet:"Ya vi ambas cartas, ¿qué quieres preguntar primero?",errDateB:"Elige primero la fecha de nacimiento de la Persona B.",pickProfile:"Elegir un perfil",manual:"Escribir manualmente",myProfile:"Mi perfil",noProfiles:"Aún no hay perfiles. Guarda los datos de nacimiento en Mi cuenta y elígelos aquí.",peopleTitle:"Perfiles",peopleHint:"Guarda los datos de nacimiento de familia y amigos y elígelos en la sinastría BaZi. Los perfiles se guardan en este dispositivo.",personName:"Nombre",personDate:"Fecha de nacimiento",personTime:"Hora de nacimiento (opcional)",savePerson:"Guardar perfil",editPerson:"Editar",cancelEdit:"Cancelar edición",delPerson:"Eliminar",peopleEmpty:"Aún no hay perfiles. Completa nombre y fecha abajo y guarda.",personNeed:"El nombre y la fecha de nacimiento son obligatorios.",personSaved:"Perfil guardado.",personPlace:"Lugar de nacimiento (ciudad, opcional)",personDeleted:"Perfil eliminado."}
 };
 function BZHT(){ return BZHP[LANG]||BZHP.zh;}
 var bzHepan=false, bzGenderB="M";
+
+/* ===== 档案（本机 localStorage，多人出生信息；结构 {id,name,date,time,gender} 便于日后迁后端） ===== */
+var HP_PEOPLE_KEY="embermoon_people_profiles_v1";
+var hpEditId=null, hpPersonGender="M";
+function hpLoadPeople(){ try{ var a=JSON.parse(localStorage.getItem(HP_PEOPLE_KEY)||"[]"); return Array.isArray(a)?a.filter(function(x){return x&&x.id&&x.name&&x.date;}):[];}catch(e){ return []; } }
+function hpSavePeople(a){ try{ localStorage.setItem(HP_PEOPLE_KEY,JSON.stringify(a)); }catch(e){} }
+function hpOwnProfile(){ try{ if(typeof mineProfile!=="undefined"&&mineProfile&&mineProfile.date) return mineProfile; }catch(e){} return null; }
+function hpFillSelect(sel){
+if(!sel) return; var h=BZHT(), prev=sel.value; sel.innerHTML="";
+function opt(v,label){ var o=document.createElement("option"); o.value=v; o.textContent=label; sel.appendChild(o); }
+opt("",h.manual);
+if(hpOwnProfile()) opt("__mine__",h.myProfile);
+hpLoadPeople().forEach(function(x){ opt(x.id,x.name+" · "+x.date+(x.time?" "+x.time:"")); });
+sel.value=[].some.call(sel.options,function(o){return o.value===prev;})?prev:"";
+var hint=$(sel.id+"Hint"); if(hint) hint.textContent=hpLoadPeople().length?"":h.noProfiles;
+}
+function hpRefreshSelects(){ hpFillSelect($("bzProfileA")); hpFillSelect($("bzProfileB")); }
+function hpApplyProfile(which,id){
+var prof=null;
+if(id==="__mine__") prof=hpOwnProfile();
+else hpLoadPeople().forEach(function(x){ if(x.id===id) prof=x; });
+if(!prof) return;
+var g=prof.gender==="F"?"F":"M";
+if(which==="A"){
+if(prof.date) $("bzDate").value=prof.date;
+$("bzTime").value=prof.time||"";
+if(prof.time) $("bzTime").dispatchEvent(new Event("change",{bubbles:true})); else $("bzShichen").value="-1";
+bzGender=g; $("bzMale").setAttribute("aria-pressed",g==="M"?"true":"false"); $("bzFemale").setAttribute("aria-pressed",g==="F"?"true":"false");
+if(prof.place&&$("bzCity")&&!$("bzCity").value){ $("bzCity").value=prof.place; $("bzCity").dispatchEvent(new Event("input",{bubbles:true})); }
+}else{
+if(prof.date) $("bzDateB").value=prof.date;
+$("bzTimeB").value=prof.time||"";
+$("bzTimeUnknownB").checked=!prof.time;
+bzGenderB=g; $("bzMaleB").setAttribute("aria-pressed",g==="M"?"true":"false"); $("bzFemaleB").setAttribute("aria-pressed",g==="F"?"true":"false");
+}
+}
+function hpSetPersonGender(g){ hpPersonGender=g==="F"?"F":"M";
+if($("minePersonMale")) $("minePersonMale").setAttribute("aria-pressed",hpPersonGender==="M"?"true":"false");
+if($("minePersonFemale")) $("minePersonFemale").setAttribute("aria-pressed",hpPersonGender==="F"?"true":"false"); }
+function hpResetPersonForm(){ hpEditId=null;
+if($("minePersonName")) $("minePersonName").value="";
+if($("minePersonDate")) $("minePersonDate").value="";
+if($("minePersonTime")) $("minePersonTime").value="";
+if($("minePersonPlace")) $("minePersonPlace").value="";
+hpSetPersonGender("M");
+if($("minePersonCancelBtn")) $("minePersonCancelBtn").hidden=true; }
+function renderPeopleProfiles(){
+var h=BZHT(), t=BZT(), list=$("minePeopleList"); if(!list) return;
+if($("minePeopleTitle")) $("minePeopleTitle").textContent=h.peopleTitle;
+if($("minePeopleHint")) $("minePeopleHint").textContent=h.peopleHint;
+if($("minePersonNameLabel")) $("minePersonNameLabel").textContent=h.personName;
+if($("minePersonDateLabel")) $("minePersonDateLabel").textContent=h.personDate;
+if($("minePersonTimeLabel")) $("minePersonTimeLabel").textContent=h.personTime;
+if($("minePersonGenderLabel")) $("minePersonGenderLabel").textContent=t.genderLabel;
+if($("minePersonPlaceLabel")) $("minePersonPlaceLabel").textContent=h.personPlace;
+if($("minePersonMale")) $("minePersonMale").textContent=t.male;
+if($("minePersonFemale")) $("minePersonFemale").textContent=t.female;
+if($("minePersonSaveBtn")) $("minePersonSaveBtn").textContent=h.savePerson;
+if($("minePersonCancelBtn")) $("minePersonCancelBtn").textContent=h.cancelEdit;
+if($("bzProfileALabel")) $("bzProfileALabel").textContent=h.pickProfile;
+if($("bzProfileBLabel")) $("bzProfileBLabel").textContent=h.pickProfile;
+list.innerHTML="";
+var people=hpLoadPeople();
+if(!people.length){ var e=document.createElement("p"); e.className="bz-note"; e.textContent=h.peopleEmpty; list.appendChild(e); }
+people.forEach(function(x){
+var div=document.createElement("div"); div.className="mine-row"; div.style.cursor="default";
+var tt=document.createElement("span"); tt.className="mr-title"; tt.textContent=x.name+" · "+x.date+(x.time?" "+x.time:"")+" · "+(x.gender==="F"?t.female:t.male)+(x.place?" · "+x.place:"");
+var ed=document.createElement("button"); ed.type="button"; ed.className="mr-del"; ed.style.color="var(--accent)"; ed.textContent=h.editPerson;
+ed.addEventListener("click",function(){ hpEditId=x.id;
+$("minePersonName").value=x.name; $("minePersonDate").value=x.date; $("minePersonTime").value=x.time||""; $("minePersonPlace").value=x.place||"";
+hpSetPersonGender(x.gender); $("minePersonCancelBtn").hidden=false;
+$("minePersonName").scrollIntoView({behavior:"smooth",block:"center"}); });
+var del=document.createElement("button"); del.type="button"; del.className="mr-del"; del.textContent=h.delPerson;
+del.addEventListener("click",function(){ hpSavePeople(hpLoadPeople().filter(function(y){return y.id!==x.id;}));
+if(hpEditId===x.id) hpResetPersonForm();
+if($("minePersonMsg")) $("minePersonMsg").textContent=h.personDeleted;
+renderPeopleProfiles(); hpRefreshSelects(); });
+div.appendChild(tt); div.appendChild(ed); div.appendChild(del); list.appendChild(div);
+});
+hpRefreshSelects(); if(typeof hpMountAllPickers==="function") hpMountAllPickers();
+}
+if($("bzProfileA")) $("bzProfileA").addEventListener("change",function(){ if(this.value) hpApplyProfile("A",this.value); });
+if($("bzProfileB")) $("bzProfileB").addEventListener("change",function(){ if(this.value) hpApplyProfile("B",this.value); });
+if($("minePersonMale")) $("minePersonMale").addEventListener("click",function(){ hpSetPersonGender("M"); });
+if($("minePersonFemale")) $("minePersonFemale").addEventListener("click",function(){ hpSetPersonGender("F"); });
+if($("minePersonCancelBtn")) $("minePersonCancelBtn").addEventListener("click",hpResetPersonForm);
+if($("minePersonSaveBtn")) $("minePersonSaveBtn").addEventListener("click",function(){
+var h=BZHT(), name=$("minePersonName").value.trim(), date=$("minePersonDate").value, time=$("minePersonTime").value||"";
+if(!name||!date){ $("minePersonMsg").textContent=h.personNeed; return; }
+var people=hpLoadPeople(), rec={id:hpEditId||("p"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),name:name,date:date,time:time,gender:hpPersonGender,place:($("minePersonPlace").value||"").trim()};
+if(hpEditId) people=people.map(function(x){ return x.id===hpEditId?rec:x; }); else people.push(rec);
+hpSavePeople(people); hpResetPersonForm();
+$("minePersonMsg").textContent=h.personSaved;
+renderPeopleProfiles();
+});
+
+/* ===== 通用档案选择器：紫微/印占/西占（含西占对方） ===== */
+var HP_TOOL_FIELDS={
+ziwei:{date:"zwDate",time:"zwTime",gender:["zwMale","zwFemale"],setGender:function(g){ try{ zwGender=g; }catch(e){} }},
+vedic:{date:"vedDate",time:"vedTime",city:"vedCity",place:"vedPlace"},
+westernA:{date:"wADate",time:"wATime",city:"wACity",place:"wAPlace"},
+westernB:{date:"wBDate",time:"wBTime",city:"wBCity",place:"wBPlace"}
+};
+function hpApplyToTool(tool,id){
+var prof=null;
+if(id==="__mine__") prof=hpOwnProfile();
+else hpLoadPeople().forEach(function(x){ if(x.id===id) prof=x; });
+var f=HP_TOOL_FIELDS[tool]; if(!prof||!f) return;
+function setVal(id2,v){ var e=$(id2); if(e&&v!==undefined&&v!==null) e.value=v; }
+setVal(f.date,prof.date||""); setVal(f.time,prof.time||"");
+if(f.gender){ var g=prof.gender==="F"?"F":"M";
+$(f.gender[0]).setAttribute("aria-pressed",g==="M"?"true":"false");
+$(f.gender[1]).setAttribute("aria-pressed",g==="F"?"true":"false");
+if(f.setGender) f.setGender(g); }
+if(prof.place){ setVal(f.place,prof.place);
+if(f.city){ var c=$(f.city); if(c){ c.value=prof.place; c.dispatchEvent(new Event("input",{bubbles:true})); } } }
+}
+function hpMountPicker(tool,anchorId){
+if($( "hpPick_"+tool)) return;
+var anchor=$(anchorId); if(!anchor) return;
+var wrap=document.createElement("div"); wrap.className="bz-field";
+var lab=document.createElement("label"); lab.className="bz-flabel"; lab.id="hpPickLabel_"+tool; lab.setAttribute("for","hpPick_"+tool);
+var sel=document.createElement("select"); sel.id="hpPick_"+tool;
+sel.addEventListener("change",function(){ if(this.value) hpApplyToTool(tool,this.value); });
+wrap.appendChild(lab); wrap.appendChild(sel);
+var field=anchor.closest?anchor.closest(".bz-field"):null; (field&&field.parentNode?field.parentNode:anchor.parentNode).insertBefore(wrap,field||anchor);
+hpFillSelect(sel);
+}
+function hpMountAllPickers(){
+hpMountPicker("ziwei","zwDate"); hpMountPicker("vedic","vedDate");
+hpMountPicker("westernA","wADate"); hpMountPicker("westernB","wBDate");
+var h=BZHT();
+["ziwei","vedic","westernA","westernB"].forEach(function(tool){
+var lab=$("hpPickLabel_"+tool); if(lab) lab.textContent=h.pickProfile;
+var sel=$("hpPick_"+tool); if(sel) hpFillSelect(sel); });
+}
+hpMountAllPickers();
+
 function hpPairIn(pairs,a,b){ for(var i=0;i<pairs.length;i++){ if((pairs[i][0]===a&&pairs[i][1]===b)||(pairs[i][0]===b&&pairs[i][1]===a)) return true;} return false;}
 function hpBranchRels(a,b){
 var t=BZHT(), out=[];
@@ -2850,7 +3033,7 @@ if($("bzModeSingle")){ $("bzModeSingle").textContent=hp.single; $("bzModeHepan")
 $("bzPersonALabel").textContent=hp.personA; $("bzPersonBLabel").textContent=hp.personB;
 $("bzDateBLabel").textContent=t.dateLabel; $("bzTimeBLabel").textContent=t.timeLabel;
 $("bzTimeUnknownBLabel").textContent=hp.unknownTime; $("bzGenderBLabel").textContent=t.genderLabel;
-$("bzMaleB").textContent=t.male; $("bzFemaleB").textContent=t.female; $("bzNoteB").textContent=hp.noteB; }
+$("bzMaleB").textContent=t.male; $("bzFemaleB").textContent=t.female; $("bzNoteB").textContent=hp.noteB; renderPeopleProfiles(); }
 if(bzLast) renderBaziResult();
 }
 function buildShichenOptions(){
@@ -2898,8 +3081,8 @@ if($("tabVedic")) $("tabVedic").addEventListener("click",function(){ setMode("ve
 $("bzMale").addEventListener("click",function(){ bzGender="M"; $("bzMale").setAttribute("aria-pressed","true"); $("bzFemale").setAttribute("aria-pressed","false");});
 $("bzFemale").addEventListener("click",function(){ bzGender="F"; $("bzFemale").setAttribute("aria-pressed","true"); $("bzMale").setAttribute("aria-pressed","false");});
 if($("bzModeSingle")){
-$("bzModeSingle").addEventListener("click",function(){ bzHepan=false; $("bzModeSingle").setAttribute("aria-pressed","true"); $("bzModeHepan").setAttribute("aria-pressed","false"); $("bzPersonB").hidden=true; $("bzPersonALabel").hidden=true;});
-$("bzModeHepan").addEventListener("click",function(){ bzHepan=true; $("bzModeHepan").setAttribute("aria-pressed","true"); $("bzModeSingle").setAttribute("aria-pressed","false"); $("bzPersonB").hidden=false; $("bzPersonALabel").hidden=false;});
+$("bzModeSingle").addEventListener("click",function(){ bzHepan=false; $("bzModeSingle").setAttribute("aria-pressed","true"); $("bzModeHepan").setAttribute("aria-pressed","false"); $("bzPersonB").hidden=true; $("bzPersonALabel").hidden=true; if($("bzProfileAWrap")) $("bzProfileAWrap").hidden=true;});
+$("bzModeHepan").addEventListener("click",function(){ bzHepan=true; $("bzModeHepan").setAttribute("aria-pressed","true"); $("bzModeSingle").setAttribute("aria-pressed","false"); $("bzPersonB").hidden=false; $("bzPersonALabel").hidden=false; if($("bzProfileAWrap")) $("bzProfileAWrap").hidden=false; renderPeopleProfiles();});
 $("bzMaleB").addEventListener("click",function(){ bzGenderB="M"; $("bzMaleB").setAttribute("aria-pressed","true"); $("bzFemaleB").setAttribute("aria-pressed","false");});
 $("bzFemaleB").addEventListener("click",function(){ bzGenderB="F"; $("bzFemaleB").setAttribute("aria-pressed","true"); $("bzMaleB").setAttribute("aria-pressed","false");});
 }
