@@ -917,7 +917,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <button type="button" class="home-card" id="homeMentor">
 <span class="home-body">
 <span class="home-top"><span class="home-zh" id="homeMentorZh">认识你的导师</span><span class="home-en" id="homeMentorEn">MEET YOUR MENTOR</span></span>
-<span class="home-desc" id="homeMentorDesc">Ember 是 EMBERMOON 的 AI 导师，记得你的盘，也记得你说过的事。排完盘直接在结果下方问我，或者来导师页接着聊，盘我都看得到。</span>
+<span class="home-desc" id="homeMentorDesc">Ember 是你的 AI 导师，记得你的盘，也记得你说过的事。排完盘直接在结果下方问我，或者来导师页接着聊，盘我都看得到。</span>
 <span class="home-go" id="homeMentorGo">去见 Ember →</span>
 </span>
 </button>
@@ -1543,9 +1543,9 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 </section>
 
 <!-- EMBER-ANCHOR: html-mentor | 导师页 Ember（行 1374–1400） -->
-<section class="panel" id="mentorSec" aria-label="Ember · EMBERMOON 导师" hidden>
+<section class="panel" id="mentorSec" aria-label="Ember · AI 导师" hidden>
 <div class="mentor-head">
-<p class="mentor-name"><span id="mentorName">Ember · EMBERMOON 导师</span><span class="ai-tag">AI</span></p>
+<p class="mentor-name"><span id="mentorName">Ember · AI 导师</span><span class="ai-tag">AI</span></p>
 <p class="mentor-aisnote" id="mentorAiNote">这是 AI，不是真人。Ember 的回答仅供娱乐参考，不替代专业意见。</p>
 <p class="mentor-chartline" id="mentorChartLine"></p>
 <div class="mentor-chartbtns" id="mentorChartBtns"></div>
@@ -6776,8 +6776,8 @@ var $=function(id){return document.getElementById(id);};
 var CHAT_URL="https://embermoon-backend.jinniezhan.workers.dev/interpret";
 function L(){ return (typeof LANG!=="undefined"&&LANG)?LANG:"zh"; }
 var TXT={
-zh:{pageTitle:"Ember · EMBERMOON 导师",name:"Ember · EMBERMOON 导师",aiNote:"这是 AI，不是真人。Ember 的回答仅供娱乐参考，不替代医疗、法律、财务等专业意见。",bring:"带给导师",gateHint:"让导师记住你和这张盘",gateBtn:"去登录 / 注册",
-homeZh:"认识你的导师",homeEn:"MEET YOUR MENTOR",homeDesc:"Ember 是 EMBERMOON 的 AI 导师，记得你的盘，也记得你说过的事。排完盘直接在结果下方问我，或者来导师页接着聊，盘我都看得到。",homeGo:"去见 Ember →",
+zh:{pageTitle:"Ember · AI 导师",name:"Ember · AI 导师",aiNote:"这是 AI，不是真人。Ember 的回答仅供娱乐参考，不替代医疗、法律、财务等专业意见。",bring:"带给导师",gateHint:"让导师记住你和这张盘",gateBtn:"去登录 / 注册",
+homeZh:"认识你的导师",homeEn:"MEET YOUR MENTOR",homeDesc:"Ember 是你的 AI 导师，记得你的盘，也记得你说过的事。排完盘直接在结果下方问我，或者来导师页接着聊，盘我都看得到。",homeGo:"去见 Ember →",
 mineTitle:"导师",mineDesc:"Ember 记得你的盘和你说过的事。",mineBtn:"继续和导师聊",
 arcTitle:"导师眼中的你",arcBirth:"出生信息",arcCharts:"保存的盘",arcFacts:"你说过的事",arcNoBirth:"还没有保存出生信息——在「我的」里填一次，排盘会自动带入。",arcNoCharts:"还没有保存的盘。排完盘会自动存到这里。",arcNoFacts:"还没有。你在这里说过的事，会记在这一栏。",del:"删除",
 nowChart:function(n){return "正在聊：你的"+n+"盘";},noChart:"直接和 Ember 聊就可以。排了盘，她会结合你的盘一起看。",chartSoft:"想聊得更具体的话，带一张盘给我，我按它的体系陪你看。",switchHint:"切换正在聊的盘：",
@@ -6786,7 +6786,7 @@ left:function(n){return "今日还剩 "+n+"/5 句";},leftNone:"今天先到这�
 limitMem:function(m){return "导师还记得你上次说的——「"+m+"」。今天的免费句数用完了，但这个话题还没聊完——结合你的大运（dasha）与行运（transit）还能往下看。升级会员后可以和 Ember 无限聊，她也会把你说的长期记进档案（订阅即将开通，可先看方案）；不着急的话，明天零点后回来，我们接着这一句聊。";},
 limitGen:"导师还记得你上次说的那些事。今天的免费句数用完了，但这个话题还没聊完——结合你的大运（dasha）与行运（transit）还能往下看。升级会员后可以和 Ember 无限聊，她也会把你说的长期记进档案（订阅即将开通，可先看方案）；不着急的话，明天零点后回来，我们接着这一句聊。",
 upTitle:"升级会员，无限继续聊（订阅即将开通）",upBtn:"看方案",
-welcome:"我是 Ember，EMBERMOON 的 AI 导师。你排的每一张盘我都看得到，我会按它自己的体系陪你聊；你说过的事，我会记进你的档案。",
+welcome:"我是 Ember，你的 AI 导师。你排的每一张盘我都看得到，我会按它自己的体系陪你聊；你说过的事，我会记进你的档案。",
 lifeQ:"在继续之前，我想多了解你一点：\n1）你现在最关心的是什么？\n2）你最近在做什么决定？\n3）这件事里，最让你放不下的是什么？\n想到什么说什么就好，我会记进你的档案。",
 lifeAck:"记下了，已经放进你的档案。以后聊起相关的事，我会记得这些。",
 open1:function(ex){return "我先看了这张盘——"+ex;},open2:function(ex){return ex+"——这一块，我们可以慢慢聊。";},open3:function(ex){return "还有一处也在盘里："+ex+"。你想先问哪方面？";},
@@ -6800,8 +6800,8 @@ crisis:"先停一下命理的事——我更在意你现在是否安全。如果
 toolNames:{bazi:"八字",ziwei:"紫微斗数",vedic:"印占",western:"西占",tarot:"塔罗",liuyao:"六爻",meihua:"梅花易数"},
 sysNames:{bazi:"八字",ziwei:"紫微",vedic:"印占",western:"西占",tarot:"塔罗",liuyao:"六爻",meihua:"梅花"},
 tags:{bazi:"八字视角",ziwei:"紫微视角",vedic:"印占视角",western:"西占视角",tarot:"塔罗视角",liuyao:"六爻视角",meihua:"梅花视角"}},
-en:{pageTitle:"Ember · EMBERMOON Mentor",name:"Ember · EMBERMOON Mentor",aiNote:"This is an AI, not a real person. Ember's answers are for entertainment only and do not replace professional advice.",bring:"Bring to Ember",gateHint:"Let Ember remember you and this chart",gateBtn:"Log in / Sign up",
-homeZh:"Meet your mentor",homeEn:"MEET YOUR MENTOR",homeDesc:"Ember is EMBERMOON's AI mentor — it remembers your charts and what you have told it. Ask right below any result, or keep talking on the mentor page — Ember sees every chart you cast.",homeGo:"Meet Ember →",
+en:{pageTitle:"Ember · AI Mentor",name:"Ember · AI Mentor",aiNote:"This is an AI, not a real person. Ember's answers are for entertainment only and do not replace professional advice.",bring:"Bring to Ember",gateHint:"Let Ember remember you and this chart",gateBtn:"Log in / Sign up",
+homeZh:"Meet your mentor",homeEn:"MEET YOUR MENTOR",homeDesc:"Ember is your AI mentor — it remembers your charts and what you have told it. Ask right below any result, or keep talking on the mentor page — Ember sees every chart you cast.",homeGo:"Meet Ember →",
 mineTitle:"Mentor",mineDesc:"Ember remembers your charts and what you have shared.",mineBtn:"Continue with Ember",
 arcTitle:"You, as Ember sees you",arcBirth:"Birth details",arcCharts:"Saved charts",arcFacts:"Things you have told Ember",arcNoBirth:"No birth details saved yet — add them once under “My” and charts will fill them in automatically.",arcNoCharts:"No saved charts yet. Charts you cast are saved here automatically.",arcNoFacts:"Nothing yet. What you share here will be kept in this section.",del:"Delete",
 nowChart:function(n){return "Discussing: your "+n+" chart";},noChart:"Just chat with Ember. Cast a chart and she will read it with you.",chartSoft:"If you want to go deeper on something specific, bring me a chart and I'll read it in its own system.",switchHint:"Switch the chart under discussion:",
@@ -6810,7 +6810,7 @@ left:function(n){return n+"/5 messages left today";},leftNone:"That is all for t
 limitMem:function(m){return "Ember still remembers what you said last time — “"+m+"”. Today's free messages are used up, but this thread isn't finished — there's more to see in it through your dasha and current transits. As a member you can chat with Ember without limits, and she keeps what you share in your long-term archive (subscriptions opening soon — see the plans). If it can wait, come back tomorrow after midnight and we'll pick up right here.";},
 limitGen:"Ember still remembers what you shared last time. Today's free messages are used up, but this thread isn't finished — there's more to see in it through your dasha and current transits. As a member you can chat with Ember without limits, and she keeps what you share in your long-term archive (subscriptions opening soon — see the plans). If it can wait, come back tomorrow after midnight and we'll pick up right here.",
 upTitle:"Upgrade for unlimited chat — subscriptions opening soon",upBtn:"See plans",
-welcome:"I am Ember, EMBERMOON's AI mentor. Bring me any chart and I will talk it through in that chart's own system; what you tell me goes into your archive.",
+welcome:"I am Ember, your AI mentor. Bring me any chart and I will talk it through in that chart's own system; what you tell me goes into your archive.",
 lifeQ:"Before we go on, I would like to know you a little better:\n1) What is on your mind most right now?\n2) What decision are you in the middle of?\n3) In all of this, what is the part you cannot let go of?\nSay whatever comes to mind — I will keep it in your archive.",
 lifeAck:"Noted, and saved to your archive. When related things come up, I will remember this.",
 open1:function(ex){return "I have looked at this chart first — "+ex;},open2:function(ex){return ex+" — this part is worth a slow conversation.";},open3:function(ex){return "One more thing in the chart: "+ex+". What would you like to ask about first?";},
@@ -6824,8 +6824,8 @@ crisis:"Let us pause the charts for a moment — your safety matters more. If yo
 toolNames:{bazi:"Ba Zi",ziwei:"Zi Wei",vedic:"Vedic",western:"Western",tarot:"Tarot",liuyao:"Liu Yao",meihua:"Mei Hua"},
 sysNames:{bazi:"Ba Zi",ziwei:"Zi Wei",vedic:"Vedic astrology",western:"Western astrology",tarot:"Tarot",liuyao:"Liu Yao",meihua:"Mei Hua"},
 tags:{bazi:"Ba Zi view",ziwei:"Zi Wei view",vedic:"Vedic view",western:"Western view",tarot:"Tarot view",liuyao:"Liu Yao view",meihua:"Mei Hua view"}},
-es:{pageTitle:"Ember · Mentor de EMBERMOON",name:"Ember · Mentor de EMBERMOON",aiNote:"Esto es una IA, no una persona real. Las respuestas de Ember son solo de entretenimiento y no sustituyen el consejo profesional.",bring:"Llevar a Ember",gateHint:"Deja que Ember te recuerde a ti y a esta carta",gateBtn:"Iniciar sesión / Registrarse",
-homeZh:"Conoce a tu mentor",homeEn:"MEET YOUR MENTOR",homeDesc:"Ember es el mentor de IA de EMBERMOON: recuerda tus cartas y lo que le has contado. Después de levantar una carta, toca «Llevar a Ember» para seguir hablando.",homeGo:"Conocer a Ember →",
+es:{pageTitle:"Ember · Mentor de IA",name:"Ember · Mentor de IA",aiNote:"Esto es una IA, no una persona real. Las respuestas de Ember son solo de entretenimiento y no sustituyen el consejo profesional.",bring:"Llevar a Ember",gateHint:"Deja que Ember te recuerde a ti y a esta carta",gateBtn:"Iniciar sesión / Registrarse",
+homeZh:"Conoce a tu mentor",homeEn:"MEET YOUR MENTOR",homeDesc:"Ember es tu mentor de IA: recuerda tus cartas y lo que le has contado. Después de levantar una carta, toca «Llevar a Ember» para seguir hablando.",homeGo:"Conocer a Ember →",
 mineTitle:"Mentor",mineDesc:"Ember recuerda tus cartas y lo que le has contado.",mineBtn:"Seguir hablando con Ember",
 arcTitle:"Cómo te ve Ember",arcBirth:"Datos de nacimiento",arcCharts:"Cartas guardadas",arcFacts:"Lo que le has contado",arcNoBirth:"Aún no hay datos de nacimiento guardados: añádelos una vez en «Mi cuenta» y las cartas los usarán automáticamente.",arcNoCharts:"Aún no has traído ninguna carta a Ember. Levanta una y toca «Llevar a Ember» al final del resultado.",arcNoFacts:"Todavía nada. Lo que compartas aquí quedará en esta sección.",del:"Eliminar",
 nowChart:function(n){return "Hablando de: tu carta de "+n;},noChart:"Habla con Ember directamente. Si levantas una carta, la leerá contigo.",chartSoft:"Si quieres profundizar en algo concreto, tráeme una carta y la leeremos en su propio sistema.",switchHint:"Cambiar la carta en discusión:",
@@ -6834,7 +6834,7 @@ left:function(n){return "Te quedan "+n+"/5 mensajes hoy";},leftNone:"Por hoy es 
 limitMem:function(m){return "Ember aún recuerda lo que dijiste la última vez: «"+m+"». Se acabaron los mensajes gratuitos de hoy, pero este tema no ha terminado: aún hay más que ver en tu dasha y tus tránsitos actuales. Como miembro podrás hablar con Ember sin límite, y guardará lo que compartas en tu archivo a largo plazo (suscripción muy pronto: mira los planes). Si puede esperar, vuelve mañana después de medianoche y seguimos justo aquí.";},
 limitGen:"Ember aún recuerda lo que compartiste la última vez. Se acabaron los mensajes gratuitos de hoy, pero este tema no ha terminado: aún hay más que ver en tu dasha y tus tránsitos actuales. Como miembro podrás hablar con Ember sin límite, y guardará lo que compartas en tu archivo a largo plazo (suscripción muy pronto: mira los planes). Si puede esperar, vuelve mañana después de medianoche y seguimos justo aquí.",
 upTitle:"Hazte miembro para chatear sin límite: suscripción muy pronto",upBtn:"Ver planes",
-welcome:"Soy Ember, el mentor de IA de EMBERMOON. Tráeme cualquier carta y la hablaremos en su propio sistema; lo que me cuentes irá a tu archivo.",
+welcome:"Soy Ember, tu mentor de IA. Tráeme cualquier carta y la hablaremos en su propio sistema; lo que me cuentes irá a tu archivo.",
 lifeQ:"Antes de seguir, quiero conocerte un poco mejor:\n1) ¿Qué es lo que más te preocupa ahora?\n2) ¿Qué decisión estás tomando?\n3) De todo eso, ¿qué es lo que no puedes soltar?\nDi lo que te venga a la mente; lo guardaré en tu archivo.",
 lifeAck:"Anotado y guardado en tu archivo. Cuando surjan temas relacionados, lo recordaré.",
 open1:function(ex){return "Primero miré esta carta: "+ex;},open2:function(ex){return ex+" — esta parte merece una conversación tranquila.";},open3:function(ex){return "Hay algo más en la carta: "+ex+". ¿Qué quieres preguntar primero?";},
@@ -7834,17 +7834,24 @@ body{line-height:1.7}
 .bz-sectitle,.recq-title{font-family:"Noto Serif SC",serif;text-align:left;color:var(--ink);letter-spacing:.04em}
 .bz-sectitle{font-size:16px;margin:0 0 var(--sp-1)}
 .recq-title{font-size:14px;margin:0 0 var(--sp-1)}
-.home-desc,.l3desc,.bz-note,.bz-hint,.spreadinfo,.mentor-aisnote,.sub-pnote,.recq-note,.guide-rec .gr-why{color:var(--ink-60);line-height:1.7}
+.l3desc,.bz-note,.bz-hint,.spreadinfo,.mentor-aisnote,.sub-pnote,.recq-note,.guide-rec .gr-why{color:var(--ink-60);line-height:1.7}
 .bz-flabel{margin:0 0 var(--sp-1)}
+.home-card .home-desc{line-height:1.85}
+#homeMentor .home-desc{line-height:1.7}
 
 /* --- Notion grouping: one card language everywhere --- */
-.panel,.home-card,.mine-card,.bz-person-card,.hp-form-card,.manualcard,.ved-rem{
+.panel,#homeMentor,.mine-card,.bz-person-card,.hp-form-card,.manualcard,.ved-rem{
 border:var(--card-border);border-radius:var(--radius-card);background:var(--card-bg)}
 .panel{padding:var(--sp-3);margin-top:var(--sp-3);box-shadow:none}
-.home-card{overflow:hidden;box-shadow:none}
-.home-card:hover{border-color:var(--line-accent)}
-.home-body{padding:var(--sp-3)}
-.home-cards{gap:var(--sp-3);margin-top:var(--sp-4)}
+/* Homepage revert 2026-12-17: system entries back to previous no-frame
+   image style (transparent, hairline under); mentor keeps card+hierarchy */
+.home-cards .home-card{border:0;border-bottom:1px solid var(--line-soft);background:transparent;box-shadow:none;overflow:hidden}
+.home-cards .home-card:hover{border-color:var(--line-soft)}
+.home-cards .home-body{padding:14px 2px 16px}
+.home-cards{gap:30px;margin-top:28px}
+#homeMentor{overflow:hidden;box-shadow:none}
+#homeMentor:hover{border-color:var(--line-accent)}
+#homeMentor .home-body{padding:var(--sp-3)}
 #homeMentor{margin-top:var(--sp-4)}
 .mine-card{padding:var(--sp-3);margin-top:var(--sp-3)}
 .bz-person-card{padding:var(--sp-2);gap:var(--sp-2)}
@@ -7889,8 +7896,9 @@ outline:2px solid var(--accent);outline-offset:1px;background:#f6f2fe}
 .guide-box,.welcome-bar{margin-top:var(--sp-3);padding-top:var(--sp-2)}
 .spreadbar{gap:var(--sp-1);margin-top:var(--sp-2)}
 @media (max-width:560px){
-.panel,.home-body,.mine-card{padding:var(--sp-2)}
-.home-cards{gap:var(--sp-2)}
+.panel,.mine-card{padding:var(--sp-2)}
+#homeMentor .home-body{padding:20px}
+.home-cards{gap:24px}
 }
 </style>
 
