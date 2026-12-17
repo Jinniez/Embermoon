@@ -158,10 +158,10 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .langbtn:active{transform:scale(.97)}
 .langbtn[aria-pressed="true"]{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 /* 页脚：只留一句 slogan，衬线小字居中收尾 */
-.sloganbar{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-soft);text-align:center}
+.sloganbar{margin-top:68px;padding-top:34px;padding-bottom:10px;border-top:1px solid var(--line-soft);text-align:center}
 .slogan{margin:0;font-family:"Cormorant Garamond","Noto Serif SC",serif;font-weight:600;font-size:16px;letter-spacing:.12em;color:var(--accent)}
 /* 页脚法务入口：隐私政策 / 使用条款 / 娱乐免责声明——低调文字链，与 slogan 同区收尾 */
-.legal-links{margin-top:13px;display:flex;justify-content:center;flex-wrap:wrap}
+.legal-links{margin-top:22px;display:flex;justify-content:center;flex-wrap:wrap}
 .legal-link{border:0;background:transparent;color:var(--ink-60);font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.06em;padding:4px 13px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .legal-link + .legal-link{border-left:1px solid var(--line-soft)}
 .legal-link:hover{color:var(--accent)}
@@ -278,6 +278,18 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .hp-form-card .bz-form{gap:14px}
 .hp-form-card .drawbar{margin-top:16px}
 .hp-form-card .bz-hint{margin-top:10px}
+/* 我的页概览卡片：每区一张卡，标题左对齐，只有一个渐变主按钮 */
+.mine-card{border:1px solid var(--line-soft);border-radius:16px;background:rgba(255,255,255,.42);padding:22px 20px;margin-top:22px;text-align:left}
+.mine-card .bz-sectitle{text-align:left;font-size:17px;margin-top:0!important;margin-bottom:8px}
+.mine-card .bz-note,.mine-card .mine-email{text-align:left}
+.mine-card .drawbar{margin-top:16px}
+.mine-card .btn:not(.primary){background:rgba(255,255,255,.55);border:1px solid var(--line-accent);color:var(--accent)}
+#mineAiBox{margin-top:14px}
+#mineAiTitle{display:none}
+#mineAiLeft{display:inline-block;margin:0;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.65);border:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-60);text-align:left}
+#mineMemBox .bz-note{margin-top:4px}
+#mineMemClearRow .btn{flex:none;padding:0 22px;height:42px;font-size:13.5px;color:var(--ink-60)}
+@media (max-width:480px){.mine-card{padding:18px 16px;margin-top:18px}}
 .drawbar .btn.primary{flex:1.6 1 0}
 @media (max-width:480px){.bz-person-card{padding:14px 12px 2px}.bz-hp-row{gap:12px}.bz-hp-card{padding:2px 12px}}
 .bz-ai{max-width:600px;margin:28px auto 0;padding-top:22px;border-top:1px solid var(--line-accent);text-align:center}
@@ -421,19 +433,20 @@ textarea{border-radius:2px;background:rgba(255,255,255,.35)}
 .home-link{display:block;width:100%;max-width:640px;margin:14px auto 0;background:none;border:0;border-bottom:1px solid var(--line-soft);color:var(--accent);font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.05em;padding:0 2px 8px;text-align:left;cursor:pointer}
 .home-intro{font-size:14.5px;color:var(--ink-60);line-height:1.7;text-align:center;max-width:560px;margin:20px auto 0}
 .home-intro2{font-size:14.5px;color:var(--ink);line-height:1.7;text-align:center;max-width:560px;margin:10px auto 0}
-.home-cards{display:flex;flex-direction:column;gap:18px;max-width:640px;margin:18px auto 0}
+.home-cards{display:flex;flex-direction:column;gap:30px;max-width:640px;margin:28px auto 0}
+#homeMentor{max-width:640px;margin:34px auto 0}
 .home-card{display:block;width:100%;padding:0;text-align:left;border:1px solid var(--line-accent);border-radius:3px;background:var(--surface);color:var(--ink);font-family:inherit;cursor:pointer;overflow:hidden}
 .home-card:active{transform:scale(.995)}
 .home-card:hover{border-color:var(--accent)}
 .home-media{display:block;height:158px;overflow:hidden}
 .home-media img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block}
-.home-body{display:block;padding:15px 18px 17px}
+.home-body{display:block;padding:22px 24px 24px}
 .home-top{display:flex;align-items:baseline;gap:10px}
 .home-zh{font-family:"Noto Serif SC",serif;font-weight:900;font-size:24px;color:var(--ink);line-height:1.25}
 .home-en{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--accent)}
-.home-desc{display:block;font-size:14px;line-height:1.65;color:var(--ink-60);margin-top:6px}
-.home-inside{display:block;font-size:12.5px;font-weight:700;letter-spacing:.05em;color:var(--accent);margin-top:10px}
-.home-go{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin-top:11px}
+.home-desc{display:block;font-size:14px;line-height:1.85;color:var(--ink-60);margin-top:10px}
+.home-inside{display:block;font-size:12.5px;font-weight:700;letter-spacing:.05em;color:var(--accent);margin-top:15px;line-height:1.7}
+.home-go{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin-top:17px}
 .group-title{font-family:"Noto Serif SC",serif;font-size:23px;font-weight:900;letter-spacing:.14em;text-indent:.14em;margin:16px 0 0;text-align:center}
 .group-desc{font-size:13.5px;color:var(--ink-60);line-height:1.65;text-align:center;max-width:560px;margin:8px auto 0}
 #groupCats{max-width:600px;margin:0 auto}
@@ -446,7 +459,7 @@ textarea{border-radius:2px;background:rgba(255,255,255,.35)}
 .ved-rem-list{list-style:none;margin:8px 0 0;padding:0}
 .ved-rem-list li{font-size:13.5px;line-height:1.65;padding:5px 0;border-top:1px dashed var(--line-soft)}
 .ved-rem-list b{color:var(--accent);margin-right:8px;font-size:12px;letter-spacing:.06em;white-space:nowrap}
-@media (max-width:560px){.home-media{height:132px}.home-zh{font-size:21px}.home-body{padding:13px 14px 15px}}
+@media (max-width:560px){.home-media{height:132px}.home-zh{font-size:21px}.home-body{padding:18px 18px 20px}.home-cards{gap:24px}#homeMentor{margin-top:28px}}
 /* ===== 顶部导航 =====
    旧的三栏大框导航（.mainnav）与单独的「← 首页」链从此永久隐藏——
    它们的按钮仍留在 DOM 里供内部跳转调用（手册文章、分组卡片靠程序点击），不再露面 */
@@ -1396,7 +1409,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 </div>
 <div id="mineMain" hidden>
 <p class="mine-email" id="mineEmailLine"></p>
-<div id="mineMentorBox">
+<div id="mineMentorBox" class="mine-card">
 <p class="bz-sectitle" id="mineMentorTitle" style="margin-top:18px">导师</p>
 <p class="mine-email" id="mineMentorDesc">Ember 记得你的盘和你说过的事。</p>
 <div class="drawbar"><button class="btn primary" id="mineMentorBtn" type="button">继续和导师聊</button></div>
@@ -6140,8 +6153,8 @@ var panel=$("mpanel-overview");
 if(!panel){ if(mineCur) setTimeout(renderMineMemories,600); return; }
 var box=$("mineMemBox");
 if(!box){
-box=document.createElement("div"); box.id="mineMemBox";
-var h=document.createElement("p"); h.className="bz-sectitle"; h.id="mineMemTitle"; h.style.marginTop="18px"; box.appendChild(h);
+box=document.createElement("div"); box.id="mineMemBox"; box.className="mine-card";
+var h=document.createElement("p"); h.className="bz-sectitle"; h.id="mineMemTitle"; box.appendChild(h);
 var hint=document.createElement("p"); hint.className="bz-note"; hint.id="mineMemHint"; box.appendChild(hint);
 var list=document.createElement("div"); list.id="mineMemList"; box.appendChild(list);
 var crow=document.createElement("div"); crow.className="drawbar"; crow.id="mineMemClearRow"; crow.hidden=true;
@@ -6151,7 +6164,7 @@ panel.appendChild(box);
 }
 var t=UMT();
 var title=$("mineMemTitle"); if(title) title.textContent=t.mineMemTitle;
-var hintEl=$("mineMemHint"); if(hintEl) hintEl.textContent=t.mineMemHint||"";
+var hintEl=$("mineMemHint"); if(hintEl){ hintEl.textContent=t.mineMemHint||""; hintEl.hidden=!(mineMemState==="ok"&&mineMemories.length); }
 var list=$("mineMemList"); if(!list) return;
 list.innerHTML="";
 var clearRow=$("mineMemClearRow"), clearBtn=$("mineMemClearBtn");
@@ -7354,10 +7367,6 @@ window.__ember={enter:enterMentor,bring:bring};
 .guide-banner{max-width:640px;margin:12px auto 0;border-top:1px solid var(--line-accent);padding-top:10px;font-size:13.5px;color:var(--ink-60);text-align:center}
 .guide-banner b{color:var(--accent)}
 .guide-banner .gb-sub{display:block;font-size:12.5px;margin-top:2px}
-.learn-picks{max-width:640px;margin:18px auto 0;border-top:1px solid var(--line-soft);padding-top:12px}
-.learn-picks p{font-family:"Noto Serif SC",serif;font-weight:700;font-size:13px;color:var(--accent);letter-spacing:.08em;margin:0 0 6px;text-align:center}
-.learn-picks .lp-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.lp-btn{border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:700;padding:6px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .mine-tabs{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-bottom:1px solid var(--line-accent);margin-top:6px}
 .mine-tabs::-webkit-scrollbar{display:none}
 .mtab{flex:0 0 auto;border:0;background:transparent;color:var(--ink-60);font-family:inherit;font-size:14px;font-weight:700;padding:9px 14px;cursor:pointer;white-space:nowrap}
@@ -7495,10 +7504,6 @@ document.body.appendChild(npc);
 try{ if(!LS("embermoon_seen")){ var nb=$("npcBubble"); if(nb) nb.textContent=(lang()==="zh"?"不知道选哪个？问我":(lang()==="es"?"¿No sabes por dónde empezar?":"Not sure where to start?")); } }catch(e){}
 document.addEventListener("click",function(e){ if(!box.hidden&&!box.contains(e.target)&&!npc.contains(e.target)) box.hidden=true; });
 npc.addEventListener("click",function(e){ e.stopPropagation(); box.hidden=!box.hidden; var nb=$("npcBubble"); if(nb) nb.textContent="…"; if(!box.hidden){ $("guideStart").hidden=false; $("welcomeBar").hidden=true; $("guideRedo").hidden=true; $("guideWiz").hidden=true; renderGuideTexts(); } });
-var picks=document.createElement("div"); picks.className="learn-picks"; picks.id="learnPicks";
-picks.innerHTML='<p id="lpTitle"></p><div class="lp-row"><button type="button" class="lp-btn" data-learn="tarot"></button><button type="button" class="lp-btn" data-learn="bazi"></button><button type="button" class="lp-btn" data-learn="vedic"></button></div>';
-home.appendChild(picks);
-picks.querySelectorAll(".lp-btn").forEach(function(b){ b.addEventListener("click",function(){ try{ setMode("learn"); openLearnArticle(b.getAttribute("data-learn")); }catch(e){} }); });
 $("btnHelp").addEventListener("click",function(){ track("click_help_me_choose"); $("guideStart").hidden=true; $("guideWiz").hidden=false; $("gwStep1").hidden=false; $("gwStep2").hidden=true; $("gwRec").hidden=true; renderGuideTexts(); });
 $("btnSelf").addEventListener("click",function(){ track("click_chat_ember"); box.hidden=true; try{ setMode("mentor"); }catch(e){} window.scrollTo({top:0,behavior:"smooth"}); });
 $("guideRedo").addEventListener("click",function(){ $("guideStart").hidden=false; $("welcomeBar").hidden=true; $("guideRedo").hidden=true; $("guideWiz").hidden=false; $("gwStep1").hidden=false; $("gwStep2").hidden=true; $("gwRec").hidden=true; renderGuideTexts(); });
@@ -7514,8 +7519,6 @@ $("btnHelp").textContent=T.help; $("btnSelf").textContent=T.self; $("guideRedo")
 $("wbText").textContent=T.welcome; $("wbCont").textContent=T.cont; $("wbNew").textContent=T.newChart;
 var l=quotaLeft(); $("wbLeft").textContent=l<0?"":(l>0?T.left(l):T.leftNone);
 $("gwQ1").textContent=T.q1; $("gwQ2").textContent=T.q2; $("gwGo").textContent=T.goBtn; $("gwSwap").textContent=T.swap;
-var lp=$("lpTitle"); if(lp) lp.textContent=T.picksTitle;
-document.querySelectorAll("#learnPicks .lp-btn").forEach(function(b,i){ b.textContent=T.toolNames[["tarot","bazi","vedic"][i]]+" · "+(lang()==="zh"?"新手篇":(lang()==="es"?"Para empezar":"Beginner's chapter")); });
 var o1=$("gwOpts1"); o1.innerHTML="";
 T.intents.forEach(function(p){ var b=document.createElement("button"); b.type="button"; b.className="guide-opt"; b.innerHTML=""; var s=document.createElement("span"); s.textContent=p[1]; b.appendChild(s); var ar=document.createElement("span"); ar.className="gs-arrow"; ar.textContent="›"; b.appendChild(ar); b.addEventListener("click",function(){ pickIntent(p[0]); }); o1.appendChild(b); });
 var o2=$("gwOpts2"); o2.innerHTML="";
@@ -7620,8 +7623,8 @@ bar.appendChild(b);
 main.classList.add("has-tabs");
 function mv(el,panel){ if(el) panels[panel].appendChild(el); }
 /* 概览：导师入口 + 今日句数 + 最近 3 条 + 去排盘 */
-mv($("mineMentorBox"),"overview"); mv($("mineAiBox"),"overview");
-var rec=document.createElement("div"); rec.innerHTML='<p class="bz-sectitle" id="ovRecentTitle" style="margin-top:18px"></p><div id="ovRecent"></div><div class="drawbar"><button class="btn primary" id="ovGoChart" type="button"></button></div>';
+mv($("mineMentorBox"),"overview"); var _mb=$("mineMentorBox"),_ai=$("mineAiBox"); if(_mb&&_ai) _mb.appendChild(_ai); else mv(_ai,"overview");
+var rec=document.createElement("div"); rec.className="mine-card"; rec.id="ovRecentBox"; rec.innerHTML='<p class="bz-sectitle" id="ovRecentTitle"></p><div id="ovRecent"></div><div class="drawbar"><button class="btn" id="ovGoChart" type="button"></button></div>';
 panels.overview.appendChild(rec);
 $("ovGoChart").addEventListener("click",function(){ try{ setMode("home"); }catch(e){} window.scrollTo({top:0,behavior:"smooth"}); });
 /* 命盘档案：筛选 + 列表 + 详情 */
@@ -7811,6 +7814,445 @@ document.querySelectorAll("[data-algo-summary]").forEach(function(e){ var m=ALGO
 }
 applyFoldTexts();
 document.querySelectorAll(".langbtn").forEach(function(b){ b.addEventListener("click",function(){ setTimeout(applyFoldTexts,0); }); });
+})();
+</script>
+
+<style>
+/* ===== Design system pass 2026-12-17: Linear spacing / Perplexity hierarchy / Notion grouping =====
+   Tokens: spacing 8/16/24/40 · card radius 16 · control radius 12 · text column 640
+   One gradient primary per view; everything else outline/quiet. Content unchanged. */
+:root{
+--sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:40px;
+--radius-card:16px;--radius-ctl:12px;--content:640px;
+--card-border:1px solid var(--line-soft);
+--card-bg:rgba(255,255,255,.5);
+}
+body{line-height:1.7}
+.wrap{padding:32px 16px 56px}
+
+/* --- Hierarchy: section titles serif, left; secondary text muted --- */
+.bz-sectitle,.recq-title{font-family:"Noto Serif SC",serif;text-align:left;color:var(--ink);letter-spacing:.04em}
+.bz-sectitle{font-size:16px;margin:0 0 var(--sp-1)}
+.recq-title{font-size:14px;margin:0 0 var(--sp-1)}
+.home-desc,.l3desc,.bz-note,.bz-hint,.spreadinfo,.mentor-aisnote,.sub-pnote,.recq-note,.guide-rec .gr-why{color:var(--ink-60);line-height:1.7}
+.bz-flabel{margin:0 0 var(--sp-1)}
+
+/* --- Notion grouping: one card language everywhere --- */
+.panel,.home-card,.mine-card,.bz-person-card,.hp-form-card,.manualcard,.ved-rem{
+border:var(--card-border);border-radius:var(--radius-card);background:var(--card-bg)}
+.panel{padding:var(--sp-3);margin-top:var(--sp-3);box-shadow:none}
+.home-card{overflow:hidden;box-shadow:none}
+.home-card:hover{border-color:var(--line-accent)}
+.home-body{padding:var(--sp-3)}
+.home-cards{gap:var(--sp-3);margin-top:var(--sp-4)}
+#homeMentor{margin-top:var(--sp-4)}
+.mine-card{padding:var(--sp-3);margin-top:var(--sp-3)}
+.bz-person-card{padding:var(--sp-2);gap:var(--sp-2)}
+.hp-form-card{padding:var(--sp-2);margin-top:var(--sp-2)}
+.ved-card{border:var(--card-border);border-radius:var(--radius-card);background:var(--card-bg);padding:var(--sp-2) var(--sp-1)}
+.manualcard{padding:var(--sp-3)}
+.focusinfo{border:var(--card-border);border-radius:var(--radius-card);background:var(--card-bg);padding:var(--sp-2)}
+
+/* --- Consistent text column --- */
+.home-cards,.guide-box,.welcome-bar,#homeMentor,.mentor-head,.recq,.sub-plans,.sub-cmp,.sub-trust{max-width:var(--content)}
+
+/* --- Buttons: one gradient primary, rest outline/quiet --- */
+.btn{border-radius:var(--radius-ctl);transition:border-color .15s ease,background .15s ease,transform .1s ease}
+.btn.primary{border-radius:var(--radius-ctl)}
+.btn:not(.primary){background:rgba(255,255,255,.55);border:1px solid var(--line-accent);color:var(--accent);text-decoration:none}
+.btn:not(.primary):hover{border-color:var(--accent)}
+.btn:focus-visible,.spreadchip:focus-visible,.bz-gbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.drawbar{gap:var(--sp-1);margin-top:var(--sp-2)}
+/* Pricing: only the recommended yearly plan keeps the gradient */
+.btn.sub-btn{background:rgba(255,255,255,.55);border:1px solid var(--line-accent);color:var(--accent);box-shadow:none}
+.sub-plan.yearly-pick .btn.sub-btn{background:var(--grad);color:var(--on-grad);border-color:transparent;box-shadow:var(--glow-shadow)}
+/* Selected states stay quiet tint, never a second gradient block */
+.spreadchip,.ved-tab,.l3nav button,.mentor-chartbtn{border-radius:var(--radius-ctl)}
+.mentor-chartbtn{padding:6px 12px}
+.ved-tab[aria-pressed="true"],.l3nav button[aria-pressed="true"],.mentor-chartbtn[aria-pressed="true"]{
+background:#e9e1fb;color:var(--accent);border-color:var(--line-accent);box-shadow:none}
+
+/* --- Inputs: one control language --- */
+.panel input[type="date"],.panel input[type="time"],.panel input[type="text"],.panel input[type="number"],
+.panel select,.panel textarea,.bz-chatbar input[type="text"]{
+border:1px solid #c9bdea;border-radius:var(--radius-ctl);background:#efe9fb;color:var(--ink)}
+.panel input:focus,.panel select:focus,.panel textarea:focus,.bz-chatbar input[type="text"]:focus{
+outline:2px solid var(--accent);outline-offset:1px;background:#f6f2fe}
+.bz-form{gap:var(--sp-2)}
+.bz-gender{border-radius:var(--radius-ctl)}
+.bz-gbtn{border-radius:var(--sp-1)}
+
+/* --- Section rhythm on the 8/16/24/40 scale --- */
+.stage{margin-top:var(--sp-4)}
+.recq{margin-top:var(--sp-4);padding-top:var(--sp-3)}
+.l3head{margin:0 0 var(--sp-3)}
+.guide-box,.welcome-bar{margin-top:var(--sp-3);padding-top:var(--sp-2)}
+.spreadbar{gap:var(--sp-1);margin-top:var(--sp-2)}
+@media (max-width:560px){
+.panel,.home-body,.mine-card{padding:var(--sp-2)}
+.home-cards{gap:var(--sp-2)}
+}
+</style>
+
+<!-- EMBER-FAIRY-INTERACTIONS: light playful + product-related NPC layer (self-contained; delete this block to roll back) -->
+<style>
+.npc-bubble.say{white-space:normal;max-width:210px;line-height:1.45;text-align:left}
+.npc-spark{position:fixed;z-index:80;pointer-events:none;font-size:15px;color:#b07cc6;text-shadow:0 0 8px rgba(242,200,121,.9);animation:npcSpark .9s ease-out forwards}
+@keyframes npcSpark{0%{transform:translate(0,0) scale(.6) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(140deg);opacity:0}}
+.npc-body.npc-spin{animation:npcSpin 1.1s ease-in-out}
+@keyframes npcSpin{0%{transform:rotate(0)}55%{transform:rotate(360deg) translateY(-8px)}100%{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.npc-spark{display:none}.npc-body.npc-spin{animation:none}}
+</style>
+<script>
+(function(){
+"use strict";
+var reduced=false; try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+function L(){try{return (typeof lang==="function"?lang():(window.LANG||"zh"));}catch(e){return "zh";}}
+function pick(o){var l=L();return o[l]||o.en||o.zh;}
+function sprite(){return document.getElementById("npcSprite");}
+function bubble(){return document.getElementById("npcBubble");}
+var sayTimer=null;
+function say(text,ms){
+ var b=bubble(); if(!b||!text) return;
+ b.textContent=text; b.classList.add("say");
+ clearTimeout(sayTimer);
+ sayTimer=setTimeout(function(){b.classList.remove("say");b.textContent="…";},ms||7000);
+}
+function sparkles(n){
+ if(reduced) return; var sp=sprite(); if(!sp) return;
+ var r=sp.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ for(var i=0;i<(n||10);i++){
+  var el=document.createElement("span"); el.className="npc-spark"; el.textContent=i%3?"✦":"✧";
+  var a=Math.random()*Math.PI*2,d=34+Math.random()*46;
+  el.style.left=cx+"px"; el.style.top=cy+"px";
+  el.style.setProperty("--dx",Math.cos(a)*d+"px");
+  el.style.setProperty("--dy",(Math.sin(a)*d-26)+"px");
+  el.style.color=["#b07cc6","#f2a65a","#7cc793","#93bde8"][i%4];
+  document.body.appendChild(el);
+  (function(e){setTimeout(function(){e.remove();},950);})(el);
+ }
+}
+/* --- greeting: time of day x page system --- */
+var SYS={
+ bazi:{zh:"八字页到啦，生辰给我，我陪你看格局",en:"BaZi time — give me a birth moment",es:"BaZi: dame un momento de nacimiento"},
+ ziwei:{zh:"紫微斗数，命宫身宫慢慢看",en:"Zi Wei — palaces, slowly",es:"Zi Wei, palacio a palacio"},
+ liuyao:{zh:"六爻问事，心里想着那件事摇",en:"Liu Yao — hold the question, then cast",es:"Liu Yao: piensa la pregunta y lanza"},
+ meihua:{zh:"梅花易数，起卦看体用",en:"Mei Hua — body and use",es:"Mei Hua: cuerpo y uso"},
+ tarot:{zh:"塔罗时间，先想清楚再抽",en:"Tarot — think first, then draw",es:"Tarot: piensa y luego roba"},
+ western:{zh:"西占星盘，日月升一起看",en:"Western chart — Sun, Moon, rising",es:"Carta occidental: Sol, Luna, ascendente"},
+ vedic:{zh:"印占本命盘，星宿和大运都在",en:"Jyotish — nakshatra and dasha",es:"Jyotish: nakshatra y dasha"},
+ mentor:{zh:"来啦，今天想聊什么",en:"Hi — what shall we talk about?",es:"Hola, ¿de qué hablamos?"},
+ mine:{zh:"你的档案都在这儿",en:"Your profiles live here",es:"Tus perfiles están aquí"}
+};
+function timeGreet(){
+ var h=new Date().getHours();
+ if(h<6) return pick({zh:"夜深啦，还没睡呀",en:"Still up? The moon is too",es:"¿Despierta aún? La luna también"});
+ if(h<11) return pick({zh:"早上好，今天想看什么",en:"Morning — what shall we read?",es:"Buenos días, ¿qué leemos?"});
+ if(h<18) return pick({zh:"下午好，歇一下看看盘",en:"Afternoon — a chart break?",es:"Buenas tardes, ¿una carta?"});
+ return pick({zh:"晚上好，月亮出来啦",en:"Evening — the moon is out",es:"Buenas noches, salió la luna"});
+}
+function sysKey(){
+ var h=(location.hash||"").toLowerCase();
+ var keys=["bazi","ziwei","liuyao","meihua","tarot","western","vedic","mentor","mine"];
+ for(var i=0;i<keys.length;i++) if(h.indexOf(keys[i])>-1) return keys[i];
+ return null;
+}
+function greet(){
+ var k=sysKey();
+ say(k&&SYS[k]?pick(SYS[k]):timeGreet(),6000);
+}
+/* --- daily one-line fortune, deterministic by date, once per day --- */
+var DAILY=[
+ {zh:"今日小签：慢一点，答案会自己浮上来",en:"Today: go slower; the answer surfaces",es:"Hoy: despacio; la respuesta emerge"},
+ {zh:"今日小签：适合把一件事做完",en:"Today: finish one thing well",es:"Hoy: termina una cosa bien"},
+ {zh:"今日小签：先照顾身体，再谈远方",en:"Today: body first, horizons later",es:"Hoy: primero el cuerpo"},
+ {zh:"今日小签：有话直说，温柔一点",en:"Today: say it plainly, gently",es:"Hoy: dilo claro y suave"},
+ {zh:"今日小签：留一点空白给好运",en:"Today: leave room for luck",es:"Hoy: deja espacio a la suerte"},
+ {zh:"今日小签：旧问题有新入口",en:"Today: an old problem, a new door",es:"Hoy: problema viejo, puerta nueva"},
+ {zh:"今日小签：适合整理，不适合冲动",en:"Today: tidy up, skip impulses",es:"Hoy: ordena, evita impulsos"},
+ {zh:"今日小签：听听直觉，它今天很准",en:"Today: trust the quiet hunch",es:"Hoy: escucha tu intuición"},
+ {zh:"今日小签：小步前进也是前进",en:"Today: small steps still count",es:"Hoy: pasos pequeños cuentan"},
+ {zh:"今日小签：把担心写下来，它会变小",en:"Today: write the worry down; it shrinks",es:"Hoy: escribe la preocupación"},
+ {zh:"今日小签：适合见人，也适合独处",en:"Today: people or solitude, both heal",es:"Hoy: gente o soledad, ambos curan"},
+ {zh:"今日小签：月亮说，今天宜温柔",en:"Today: the moon says be gentle",es:"Hoy: la luna pide ternura"}
+];
+function dailyOnce(){
+ try{
+  var d=new Date(),key=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+  if(localStorage.getItem("embermoon_daily_fortune")===key) return false;
+  localStorage.setItem("embermoon_daily_fortune",key);
+  var seed=0; for(var i=0;i<key.length;i++) seed=(seed*31+key.charCodeAt(i))>>>0;
+  say(pick(DAILY[seed%DAILY.length]),9000);
+  return true;
+ }catch(e){return false;}
+}
+/* --- product reactions --- */
+var EL_LINE=[
+ {zh:"日主属木，像树一样往上长",en:"Day master Wood — grows like a tree",es:"Maestro del día Madera: crece como un árbol"},
+ {zh:"日主属火，心里有光也有劲",en:"Day master Fire — light and drive",es:"Maestro del día Fuego: luz e impulso"},
+ {zh:"日主属土，稳得住，也载得动",en:"Day master Earth — steady and carrying",es:"Maestro del día Tierra: firme y sostén"},
+ {zh:"日主属金，锋利也讲分寸",en:"Day master Metal — sharp, with measure",es:"Maestro del día Metal: filo con medida"},
+ {zh:"日主属水，柔软但有方向",en:"Day master Water — soft, with direction",es:"Maestro del día Agua: suave con rumbo"}
+];
+function baziReact(){
+ try{
+  var bz=window.bzLast; if(!bz||!bz.res) return false;
+  if(bz.hepan){say(pick({zh:"合盘出来啦，先看日支合不合",en:"Synastry done — check the day branches",es:"Sinastría lista: mira las ramas del día"}),8000);return true;}
+  var dm=bz.res.dGZ[0],el=(window.STEM_EL||[])[dm];
+  if(typeof el==="number"&&EL_LINE[el]){say(pick(EL_LINE[el]),8000);return true;}
+ }catch(e){}
+ return false;
+}
+function tarotReact(){
+ try{
+  var ld=window.lastDraw; if(!ld||!ld.recs||!ld.recs.length) return false;
+  var rec=ld.recs[Math.floor(ld.recs.length/2)];
+  var name=(typeof cardName==="function")?cardName(rec.card):(rec.card&&(rec.card.e||rec.card.zh));
+  if(!name) return false;
+  var rev=rec.rev?pick({zh:"（逆位）",en:" (reversed)",es:" (invertida)"}):"";
+  say(pick({zh:"核心牌是「"+name+"」"+rev,en:"Core card: "+name+rev,es:"Carta central: "+name+rev}),8000);
+  return true;
+ }catch(e){return false;}
+}
+/* --- celebrate on any result render --- */
+var BOARDS=["bzBoard","board","zwBoard","lyBoard","mhBoard","wBoard","vedBoard"];
+function watchResults(){
+ BOARDS.forEach(function(id){
+  var el=document.getElementById(id); if(!el||el.__npcWatched) return; el.__npcWatched=true;
+  var last="",timer=null;
+  new MutationObserver(function(){
+   clearTimeout(timer);
+   timer=setTimeout(function(){
+    var txt=(el.textContent||"").trim();
+    if(txt.length<20||txt===last) return;
+    var first=!last; last=txt;
+    if(first&&id!=="bzBoard"&&id!=="board") return;
+    sparkles(14);
+    if(id==="bzBoard") baziReact();
+    else if(id==="board") tarotReact();
+   },450);
+  }).observe(el,{childList:true,subtree:true});
+ });
+}
+/* --- idle spin --- */
+var idleTimer=null;
+function armIdle(){
+ clearTimeout(idleTimer);
+ idleTimer=setTimeout(function(){
+  if(reduced) return;
+  var img=document.querySelector(".npc-body"); if(!img) return;
+  img.classList.remove("npc-spin"); void img.offsetWidth; img.classList.add("npc-spin");
+  setTimeout(function(){img.classList.remove("npc-spin");},1200);
+  armIdle();
+ },30000);
+}
+["pointerdown","keydown","scroll","touchstart"].forEach(function(ev){
+ window.addEventListener(ev,armIdle,{passive:true});
+});
+/* --- init: sprite is built by buildHome; poll briefly --- */
+var tries=0;
+var iv=setInterval(function(){
+ var sp=sprite(); tries++;
+ if(sp){
+  clearInterval(iv);
+  sp.addEventListener("click",function(){sparkles(10);});
+  watchResults(); armIdle();
+  setTimeout(function(){ if(!dailyOnce()) greet(); },900);
+  window.addEventListener("hashchange",function(){setTimeout(greet,350);});
+ } else if(tries>40) clearInterval(iv);
+},250);
+})();
+</script>
+<!-- EMBER-FAIRY-TESTS: mini tests in fairy panel (self-contained; delete block to roll back) -->
+<style>
+.ft-entry{width:100%;background:none;border:none;border-top:1px dashed var(--line-accent,#d8c9ee);color:var(--ink-60,#6f6488);font-size:13px;padding:10px 0 2px;cursor:pointer;font-family:inherit}
+.ft-entry:hover{color:var(--accent,#7c5cbf)}
+.ft-q{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:800;color:var(--ink,#352b4d);margin:4px 0 8px;line-height:1.4}
+.ft-opts{display:flex;flex-direction:column}
+.ft-opt{background:none;border:none;border-bottom:1px dashed rgba(160,140,200,.25);text-align:left;font-size:13.5px;color:var(--ink-60,#6f6488);padding:10px 2px;cursor:pointer;font-family:inherit;line-height:1.45}
+.ft-opt:hover{color:var(--accent,#7c5cbf)}
+.ft-res{font-size:14px;line-height:1.65;color:var(--ink,#352b4d);margin:6px 0 12px}
+.ft-card{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:800;text-align:center;color:var(--ink,#352b4d);margin:10px 0 4px}
+.ft-sub{text-align:center;font-size:12.5px;color:var(--ink-60,#6f6488);margin:0 0 12px}
+.ft-btns{display:flex;flex-direction:column;gap:8px}
+.ft-btns .btn{font-size:13.5px;padding:10px 0}
+.ft-again{background:none;border:none;color:var(--ink-60,#6f6488);font-size:12.5px;padding:6px;cursor:pointer;font-family:inherit}
+.ft-again:hover{color:var(--accent,#7c5cbf)}
+@media (prefers-reduced-motion:reduce){.ft-opt,.ft-entry{transition:none}}
+</style>
+<script>
+(function(){
+"use strict";
+var reduced=false; try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+function L(){try{return (typeof lang==="function"?lang():(window.LANG||"zh"));}catch(e){return "zh";}}
+function pick(o){var l=L();return o[l]||o.en||o.zh;}
+var T={
+ entry:{zh:"✦ 今日小测",en:"✦ Today's mini test",es:"✦ Mini test de hoy"},
+ choose:{zh:"玩哪个？",en:"Which one?",es:"¿Cuál jugamos?"},
+ state:{zh:"今日状态小测 · 三道题",en:"Today's state · 3 questions",es:"Tu estado hoy · 3 preguntas"},
+ elem:{zh:"五行性格小测 · 五道题",en:"Five Elements personality · 5 questions",es:"Personalidad de los Cinco Elementos · 5 preguntas"},
+ daily:{zh:"日签 · 抽一张牌",en:"Daily card · draw one",es:"Carta del día · roba una"},
+ again:{zh:"再测一次",en:"Test again",es:"Otra vez"},
+ back:{zh:"← 换一个小测",en:"← Another test",es:"← Otro test"},
+ goTarot:{zh:"去塔罗抽完整的",en:"Full tarot draw",es:"Tirada completa de tarot"},
+ goBazi:{zh:"去排八字看你的五行",en:"Cast your BaZi chart",es:"Levanta tu carta BaZi"},
+ dailySub:{zh:"今天的牌，先收好",en:"Your card for today",es:"Tu carta de hoy"},
+ upright:{zh:"正位",en:"Upright",es:"Derecha"},rev:{zh:"逆位",en:"Reversed",es:"Invertida"}
+};
+var SQ=[
+ {q:{zh:"今天的精力怎么样？",en:"How is your energy today?",es:"¿Cómo está tu energía hoy?"},o:[
+  ["low",{zh:"有点累，想躺平",en:"Tired, want to rest",es:"Cansada, quiero descansar"}],
+  ["ok",{zh:"还行，正常运转",en:"Okay, running normally",es:"Bien, ritmo normal"}],
+  ["full",{zh:"满格，想搞事情",en:"Full charge, ready to move",es:"A tope, con ganas de actuar"}]]},
+ {q:{zh:"心情更像哪种？",en:"Your mood is more like…",es:"Tu ánimo se parece a…"},o:[
+  ["anxious",{zh:"有点焦虑，心里有事",en:"A bit anxious, something on my mind",es:"Algo ansiosa, con algo en mente"}],
+  ["calm",{zh:"平静，没什么波澜",en:"Calm, no big waves",es:"Tranquila, sin olas"}],
+  ["curious",{zh:"好奇，想探索点新的",en:"Curious, want something new",es:"Curiosa, quiero algo nuevo"}]]},
+ {q:{zh:"最想推进哪件事？",en:"What do you most want to move forward?",es:"¿Qué quieres impulsar más?"},o:[
+  ["love",{zh:"感情 / 和某个人",en:"Love / someone specific",es:"Amor / alguien en concreto"}],
+  ["work",{zh:"工作 / 一个决定",en:"Work / a decision",es:"Trabajo / una decisión"}],
+  ["self",{zh:"我自己 / 状态调整",en:"Myself / getting back in balance",es:"Yo misma / recuperar equilibrio"}]]}
+];
+function stateResult(a){
+ var e=a[0],m=a[1],g=a[2];
+ if(g==="love")return{line:pick({zh:"心里装着一个人，今天适合看清你们的互动节奏，而不是猜。",en:"Someone is on your mind — today is for seeing your dynamic clearly, not guessing.",es:"Alguien ocupa tu mente: hoy toca ver la dinámica con claridad, no adivinar."}),tool:"western",sub:"synastry",btn:pick({zh:"去看合盘",en:"Open synastry",es:"Ver la sinastría"})};
+ if(m==="anxious"||g==="work")return{line:pick({zh:"心里有事悬着，先把问题问具体，答案才落得下来。",en:"Something is hanging — make the question specific and the answer can land.",es:"Algo está en el aire: concreta la pregunta y la respuesta aterriza."}),tool:"tarot",btn:pick({zh:"去抽塔罗问这件事",en:"Ask tarot about it",es:"Preguntar al tarot"})};
+ if(e==="low")return{line:pick({zh:"今天电量低，先补觉和吃饭，盘可以明天看，Ember 陪你聊聊也行。",en:"Low battery today — sleep and food first; charts can wait, or just talk with Ember.",es:"Batería baja: duerme y come primero; o habla con Ember."}),tool:"mentor",btn:pick({zh:"和 Ember 聊聊",en:"Chat with Ember",es:"Hablar con Ember"})};
+ if(m==="curious")return{line:pick({zh:"好奇心在线，今天适合从一张本命盘重新认识自己。",en:"Curiosity is on — a natal chart is a good way to meet yourself again today.",es:"Curiosidad activa: una carta natal para reencontrarte hoy."}),tool:"western",sub:"natal",btn:pick({zh:"去看本命盘",en:"Open natal chart",es:"Ver carta natal"})};
+ return{line:pick({zh:"状态平稳，今天适合看一段时间的大节奏。",en:"Steady state — a good day to look at the bigger rhythm of this period.",es:"Estado estable: buen día para ver el ritmo grande de esta etapa."}),tool:"western",sub:"transit",btn:pick({zh:"去看行运",en:"Open transits",es:"Ver tránsitos"})};
+}
+var EQ=[
+ {q:{zh:"周末你最想怎么过？",en:"Your ideal weekend?",es:"¿Tu fin de semana ideal?"},o:[
+  ["wood",{zh:"去大自然走走，呼吸新鲜空气",en:"Nature walk, fresh air",es:"Naturaleza y aire fresco"}],
+  ["fire",{zh:"和朋友聚会，热闹一下",en:"Party with friends",es:"Fiesta con amigos"}],
+  ["earth",{zh:"在家做饭，慢慢整理房间",en:"Cook at home, tidy slowly",es:"Cocinar en casa, ordenar sin prisa"}],
+  ["metal",{zh:"一个人看展 / 听音乐会",en:"Exhibition or concert, solo",es:"Exposición o concierto, en solitario"}],
+  ["water",{zh:"泡澡看书，什么都不想",en:"Bath and a book, mind off",es:"Baño y libro, mente en blanco"}]]},
+ {q:{zh:"朋友眼中的你是？",en:"Friends see you as…",es:"Tus amigos te ven como…"},o:[
+  ["wood",{zh:"有想法，总在生长",en:"Full of ideas, always growing",es:"Con ideas, siempre creciendo"}],
+  ["fire",{zh:"热情，感染力强",en:"Warm and contagious",es:"Cálida y contagiosa"}],
+  ["earth",{zh:"靠谱，踏实安心",en:"Reliable and grounding",es:"Fiable, da seguridad"}],
+  ["metal",{zh:"清醒，有品味有原则",en:"Clear-eyed, principled, good taste",es:"Lúcida, con principios y gusto"}],
+  ["water",{zh:"温柔，懂人心思",en:"Gentle, reads people well",es:"Dulce, lee a las personas"}]]},
+ {q:{zh:"遇到压力你会？",en:"Under pressure you…",es:"Bajo presión tú…"},o:[
+  ["wood",{zh:"想办法突破，越挫越勇",en:"Push through, grow from it",es:"Buscas salida y creces"}],
+  ["fire",{zh:"先爆发一下，再冷静",en:"Vent first, calm later",es:"Explotas primero, calma después"}],
+  ["earth",{zh:"稳住，按部就班解决",en:"Stay steady, step by step",es:"Firme, paso a paso"}],
+  ["metal",{zh:"切断干扰，专注处理",en:"Cut distractions, focus",es:"Cortas distracciones y te enfocas"}],
+  ["water",{zh:"先躲一躲，想通了再出来",en:"Retreat, think, return",es:"Te retiras, piensas y vuelves"}]]},
+ {q:{zh:"你最看重什么？",en:"What do you value most?",es:"¿Qué valoras más?"},o:[
+  ["wood",{zh:"成长和自由",en:"Growth and freedom",es:"Crecimiento y libertad"}],
+  ["fire",{zh:"被看见、被喜欢",en:"Being seen and loved",es:"Ser vista y querida"}],
+  ["earth",{zh:"安稳和踏实感",en:"Stability and security",es:"Estabilidad y seguridad"}],
+  ["metal",{zh:"品质和边界感",en:"Quality and boundaries",es:"Calidad y límites"}],
+  ["water",{zh:"理解和连接感",en:"Understanding and connection",es:"Comprensión y conexión"}]]},
+ {q:{zh:"选一种天气：",en:"Pick a weather:",es:"Elige un clima:"},o:[
+  ["wood",{zh:"春天的微风",en:"Spring breeze",es:"Brisa de primavera"}],
+  ["fire",{zh:"夏日的晴空",en:"Summer sunshine",es:"Sol de verano"}],
+  ["earth",{zh:"秋天的午后",en:"Autumn afternoon",es:"Tarde de otoño"}],
+  ["metal",{zh:"冬日的清晨",en:"Crisp winter morning",es:"Mañana clara de invierno"}],
+  ["water",{zh:"雨后的夜晚",en:"Night after rain",es:"Noche después de la lluvia"}]]}
+];
+var ELEM={
+ wood:{name:{zh:"木",en:"Wood",es:"Madera"},line:{zh:"你像树：向上生长，有想法有方向，怕被困住。给自己空间，你会长得很快。",en:"You are Wood: growing upward, full of direction, allergic to being boxed in. Give yourself room and you grow fast.",es:"Eres Madera: creces hacia arriba, con dirección, sin soportar jaulas. Con espacio, creces rápido."}},
+ fire:{name:{zh:"火",en:"Fire",es:"Fuego"},line:{zh:"你像火：有光有热，感染力强，怕被冷落。你的能量需要出口，也需要被珍惜。",en:"You are Fire: bright and warm, contagious, afraid of being overlooked. Your energy needs an outlet — and appreciation.",es:"Eres Fuego: luz y calor, contagiosa, temes pasar desapercibida. Tu energía necesita salida y aprecio."}},
+ earth:{name:{zh:"土",en:"Earth",es:"Tierra"},line:{zh:"你像土：稳、能承载，别人靠你安心。你也要记得，土也需要被滋养。",en:"You are Earth: steady,承载 others find rest in you. Remember, earth also needs nourishing.",es:"Eres Tierra: firme, los demás descansan en ti. Recuerda: la tierra también necesita nutrirse."}},
+ metal:{name:{zh:"金",en:"Metal",es:"Metal"},line:{zh:"你像金：清醒锋利，有品味有边界。你的标准是礼物，不是负担。",en:"You are Metal: clear and sharp, taste and boundaries. Your standards are a gift, not a burden.",es:"Eres Metal: lúcida y afilada, gusto y límites. Tus estándares son un don, no una carga."}},
+ water:{name:{zh:"水",en:"Water",es:"Agua"},line:{zh:"你像水：柔软有方向，懂人心思。水不争，但水能到任何地方。",en:"You are Water: soft with direction, you read hearts. Water does not compete, yet it reaches everywhere.",es:"Eres Agua: suave con dirección, lees corazones. El agua no compite, pero llega a todas partes."}}
+};
+ELEM.earth.line.en="You are Earth: steady and grounding, others rest in you. Remember, earth also needs nourishing.";
+var MAJOR=[["愚者","The Fool","El Loco"],["魔术师","The Magician","El Mago"],["女祭司","The High Priestess","La Sacerdotisa"],["皇后","The Empress","La Emperatriz"],["皇帝","The Emperor","El Emperador"],["教皇","The Hierophant","El Hierofante"],["恋人","The Lovers","Los Enamorados"],["战车","The Chariot","El Carro"],["力量","Strength","La Fuerza"],["隐士","The Hermit","El Ermitaño"],["命运之轮","Wheel of Fortune","La Rueda de la Fortuna"],["正义","Justice","La Justicia"],["倒吊人","The Hanged Man","El Colgado"],["死神","Death","La Muerte"],["节制","Temperance","La Templanza"],["恶魔","The Devil","El Diablo"],["塔","The Tower","La Torre"],["星星","The Star","La Estrella"],["月亮","The Moon","La Luna"],["太阳","The Sun","El Sol"],["审判","Judgement","El Juicio"],["世界","The World","El Mundo"]];
+function sparkle(){
+ if(reduced)return; var sp=document.getElementById("npcSprite"); if(!sp)return;
+ var r=sp.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ for(var i=0;i<12;i++){var el=document.createElement("span");el.className="npc-spark";el.textContent=i%3?"✦":"✧";
+  var a=Math.random()*Math.PI*2,d=34+Math.random()*46;
+  el.style.left=cx+"px";el.style.top=cy+"px";
+  el.style.setProperty("--dx",Math.cos(a)*d+"px");el.style.setProperty("--dy",(Math.sin(a)*d-26)+"px");
+  el.style.color=["#b07cc6","#f2a65a","#7cc793","#93bde8"][i%4];
+  document.body.appendChild(el);(function(e){setTimeout(function(){e.remove();},950);})(el);}
+}
+function go(tool,sub){
+ var box=document.getElementById("guideBox"); if(box)box.hidden=true;
+ try{ if(tool==="mentor"){setMode("mentor");} else if(typeof gotoTool==="function"){gotoTool(tool,sub||undefined);} else {setMode(tool);} }catch(e){}
+ window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+}
+var panel=null,entryBtn=null;
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function show(html){panel.innerHTML="";panel.hidden=false;
+ var gs=document.getElementById("guideStart");if(gs)gs.hidden=true;
+ var gw=document.getElementById("guideWiz");if(gw)gw.hidden=true;
+ if(html)panel.appendChild(html);}
+function backBtn(){var b=el("button","ft-again",pick(T.back));b.type="button";b.addEventListener("click",showChoose);return b;}
+function showChoose(){
+ var w=el("div");w.appendChild(el("p","ft-q",pick(T.choose)));
+ var opts=el("div","ft-opts");
+ [["state",T.state,showState],["elem",T.elem,showElem],["daily",T.daily,showDaily]].forEach(function(r){
+  var b=el("button","ft-opt",pick(r[1]));b.type="button";b.addEventListener("click",r[2]);opts.appendChild(b);});
+ w.appendChild(opts);show(w);
+}
+function quiz(questions,onDone){
+ var idx=0,answers=[];
+ function step(){
+  var w=el("div");w.appendChild(el("p","ft-q",pick(questions[idx].q)));
+  var opts=el("div","ft-opts");
+  questions[idx].o.forEach(function(o){
+   var b=el("button","ft-opt",pick(o[1]));b.type="button";
+   b.addEventListener("click",function(){answers.push(o[0]);idx++;if(idx<questions.length)step();else onDone(answers);});
+   opts.appendChild(b);});
+  w.appendChild(opts);w.appendChild(backBtn());show(w);
+ }
+ step();
+}
+function resultView(line,btnText,fn,againFn){
+ var w=el("div");w.appendChild(el("p","ft-res",line));
+ var btns=el("div","ft-btns");
+ var go1=el("button","btn primary",btnText);go1.type="button";go1.addEventListener("click",fn);btns.appendChild(go1);
+ w.appendChild(btns);
+ var ag=el("button","ft-again",pick(T.again));ag.type="button";ag.addEventListener("click",againFn);w.appendChild(ag);
+ w.appendChild(backBtn());show(w);sparkle();
+}
+function showState(){quiz(SQ,function(a){var r=stateResult(a);resultView(r.line,r.btn,function(){go(r.tool,r.sub);},showState);});}
+function showElem(){quiz(EQ,function(a){
+ var count={},best="wood",bn=-1;
+ a.forEach(function(k){count[k]=(count[k]||0)+1;});
+ ["wood","fire","earth","metal","water"].forEach(function(k){if((count[k]||0)>bn){bn=count[k]||0;best=k;}});
+ var e=ELEM[best];
+ resultView(pick(e.name)+" · "+pick(e.line),pick(T.goBazi),function(){go("bazi");},showElem);
+});}
+function showDaily(){
+ var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
+ var idx=seed%MAJOR.length, rev=(seed>>3)%4===0;
+ var card=MAJOR[idx], li=L()==="zh"?0:(L()==="es"?2:1);
+ var w=el("div");
+ w.appendChild(el("p","ft-card","✦ "+card[li]+" ✦"));
+ w.appendChild(el("p","ft-sub",pick(rev?T.rev:T.upright)+" · "+pick(T.dailySub)));
+ var btns=el("div","ft-btns");
+ var b=el("button","btn primary",pick(T.goTarot));b.type="button";
+ b.addEventListener("click",function(){go("tarot");});btns.appendChild(b);
+ w.appendChild(btns);w.appendChild(backBtn());show(w);sparkle();
+}
+function resetPanel(){if(panel)panel.hidden=true;}
+function init(){
+ var box=document.getElementById("guideBox"),gs=document.getElementById("guideStart"),sp=document.getElementById("npcSprite");
+ if(!box||!gs||!sp)return false;
+ if(document.getElementById("ftEntry"))return true;
+ entryBtn=el("button","ft-entry",pick(T.entry));entryBtn.type="button";entryBtn.id="ftEntry";
+ entryBtn.addEventListener("click",function(e){e.stopPropagation();showChoose();});
+ gs.appendChild(entryBtn);
+ panel=el("div");panel.id="ftPanel";panel.hidden=true;box.appendChild(panel);
+ /* show() 重写面板会摘掉被点按钮，冒泡到 document 时 box.contains(target)=false，
+    被外点关闭误判。面板内点击一律截停。 */
+ panel.addEventListener("click",function(e){e.stopPropagation();});
+ sp.addEventListener("click",function(){setTimeout(function(){
+   if(!box.hidden){resetPanel();entryBtn.textContent=pick(T.entry);}
+ },0);});
+ var help=document.getElementById("btnHelp"),self=document.getElementById("btnSelf");
+ if(help)help.addEventListener("click",resetPanel);
+ if(self)self.addEventListener("click",resetPanel);
+ return true;
+}
+var tries=0,iv=setInterval(function(){tries++;if(init()||tries>40)clearInterval(iv);},250);
 })();
 </script>
 </body>
