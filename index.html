@@ -424,7 +424,7 @@ textarea{border-radius:2px;background:rgba(255,255,255,.35)}
    每点一种颜色、带一层隐约克制的同色微光。悬停 / 聚焦 / 手机点亮时，
    对应的文字才在圆点右侧轻轻展开，移开或点别处又收回成圆点。
    当前所在页的点略大一圈并多一道细环，一眼能认出在哪一栏 */
-.topnav{display:flex;justify-content:center;align-items:center;gap:26px;max-width:640px;margin:16px auto 0;padding:0 4px 11px;border-bottom:1px solid var(--line-soft)}
+.topnav{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;max-width:640px;margin:16px auto 0;padding:0 4px 11px;border-bottom:1px solid var(--line-soft)}
 .tnav-link{display:inline-flex;align-items:center;justify-content:center;height:28px;border:0;background:transparent;font-family:inherit;padding:2px 4px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .tnav-link:active{transform:scale(.97)}
 .tnav-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;opacity:.75;transition:transform .25s ease,box-shadow .25s ease,opacity .25s ease}
@@ -445,10 +445,11 @@ textarea{border-radius:2px;background:rgba(255,255,255,.35)}
 #tnavXi[aria-pressed="true"] .tnav-dot{background:rgba(218,175,196,.85);box-shadow:0 0 0 2px var(--paper),0 0 0 2.75px rgba(208,164,184,.40)}
 #tnavYin[aria-pressed="true"] .tnav-dot{background:rgba(168,192,220,.85);box-shadow:0 0 0 2px var(--paper),0 0 0 2.75px rgba(158,182,210,.40)}
 #tnavLearn[aria-pressed="true"] .tnav-dot{background:rgba(162,198,178,.85);box-shadow:0 0 0 2px var(--paper),0 0 0 2.75px rgba(150,188,168,.40)}
-.tnav-label{display:inline-block;max-width:0;margin-left:0;overflow:hidden;opacity:0;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--ink);transition:max-width .28s ease,opacity .22s ease,margin-left .28s ease}
-.tnav-link:hover .tnav-label,.tnav-link:focus-visible .tnav-label,.tnav-link.label-show .tnav-label{max-width:120px;margin-left:7px;opacity:1}
+.tnav-label{display:inline-block;max-width:none;margin-left:7px;overflow:visible;opacity:.55;font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--ink);transition:opacity .22s ease}
+.tnav-link:hover .tnav-label,.tnav-link:focus-visible .tnav-label,.tnav-link.label-show .tnav-label{opacity:.9}
+.tnav-link[aria-pressed="true"] .tnav-label{opacity:1;font-weight:800}
 .tnav-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:420px){.topnav{gap:20px}.tnav-label{font-size:12.5px;letter-spacing:.05em}}
+@media (max-width:420px){.topnav{gap:10px}.tnav-label{font-size:12px;letter-spacing:.02em;margin-left:5px}}
 @media (prefers-reduced-motion: reduce){.tnav-dot,.tnav-label{transition:none!important}}
 /* 顶部导航第六个点：「我的」用户中心，余烬橙，与其他五点同一套微光 / 细环规则 */
 #tnavMine .tnav-dot{background:rgba(233,171,120,.88);box-shadow:0 0 5px 0 rgba(233,171,120,.13)}
