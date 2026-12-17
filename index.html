@@ -6156,7 +6156,7 @@ en:{pageTitle:"Ember · EMBERMOON Mentor",name:"Ember · EMBERMOON Mentor",aiNot
 homeZh:"Meet your mentor",homeEn:"MEET YOUR MENTOR",homeDesc:"Ember is EMBERMOON's AI mentor — it remembers your charts and what you have told it. Ask right below any result, or keep talking on the mentor page — Ember sees every chart you cast.",homeGo:"Meet Ember →",
 mineTitle:"Mentor",mineDesc:"Ember remembers your charts and what you have shared.",mineBtn:"Continue with Ember",
 arcTitle:"You, as Ember sees you",arcBirth:"Birth details",arcCharts:"Saved charts",arcFacts:"Things you have told Ember",arcNoBirth:"No birth details saved yet — add them once under “My” and charts will fill them in automatically.",arcNoCharts:"No saved charts yet. Charts you cast are saved here automatically.",arcNoFacts:"Nothing yet. What you share here will be kept in this section.",del:"Delete",
-nowChart:function(n){return "Discussing: your "+n+" chart";},noChart:"No chart attached yet — cast a chart first and tap “Bring to Ember”, and Ember will read it before you talk.",chartSoft:"If you want to go deeper on something specific, bring me a chart and I'll read it in its own system.",switchHint:"Switch the chart under discussion:",
+nowChart:function(n){return "Discussing: your "+n+" chart";},noChart:"No chart yet — cast one first, and Ember will read it with you.",chartSoft:"If you want to go deeper on something specific, bring me a chart and I'll read it in its own system.",switchHint:"Switch the chart under discussion:",
 ph:"Ask anything — just type…",send:"Send",thinking:"Replying…",wait:"Still replying — this one is slow. Hang on a little longer…",
 left:function(n){return n+"/5 messages left today";},leftNone:"That is all for today — we continue after midnight.",premiumLeft:"Member · unlimited mentor messages",
 limitMem:function(m){return "Ember still remembers what you said last time — “"+m+"”. Let us pause here today and continue after midnight. As a member, Ember can keep talking with you and keeps what you share in your long-term archive.";},
@@ -6644,8 +6644,7 @@ setMode=function(mode){
 _prevSetMode(mode);
 var ms=$("mentorSec"); if(ms) ms.hidden=(mode!=="mentor");
 if(mode==="mentor"){
-$("pageTitle").hidden=false;
-$("pageTitle").textContent=T().pageTitle;
+$("pageTitle").hidden=true;
 ["tnavHome","tnavDong","tnavXi","tnavYin","tnavLearn","tnavMine"].forEach(function(id){ var e=$(id); if(e) e.setAttribute("aria-pressed","false"); });
 renderMentor();
 }
@@ -6668,10 +6667,10 @@ window.__ember={enter:enterMentor,bring:bring};
 .npc-bubble{margin-top:2px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:14px 14px 14px 4px;box-shadow:0 3px 12px rgba(90,70,140,.18);white-space:nowrap;animation:npcFloat 3.2s ease-in-out .4s infinite}
 .guide-box.npc-panel{position:fixed;top:76px;left:14px;z-index:59;width:min(300px,calc(100vw - 28px));max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:rgba(255,252,248,.98);border:1px solid var(--line-accent);border-radius:18px;box-shadow:0 14px 40px rgba(90,70,140,.25);margin:0;padding:14px 16px;letter-spacing:0}
 .npc-panel{line-height:1.45;font-family:inherit}
-.npc-panel .guide-q{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:.02em;line-height:1.35;margin:14px 0 4px}
+.npc-panel .guide-q{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:.02em;line-height:1.35;margin:24px 0 8px}
 .npc-panel .guide-q:first-child{margin-top:0}
 .npc-panel .guide-opts{gap:0}
-.npc-panel .guide-opt{font-size:13.5px;font-weight:400;color:var(--ink-60);letter-spacing:.01em;padding:8px 2px;line-height:1.4}
+.npc-panel .guide-opt{font-size:13.5px;font-weight:400;color:var(--ink-60);letter-spacing:.01em;padding:10px 2px;line-height:1.45}
 .npc-panel .guide-opt:hover{color:var(--accent)}
 .npc-panel .guide-wiz{margin-top:6px}
 .npc-panel .welcome-bar p{line-height:1.45}
