@@ -859,7 +859,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <button type="button" class="home-card" id="homeMentor">
 <span class="home-body">
 <span class="home-top"><span class="home-zh" id="homeMentorZh">认识你的导师</span><span class="home-en" id="homeMentorEn">MEET YOUR MENTOR</span></span>
-<span class="home-desc" id="homeMentorDesc">Ember 是 EMBERMOON 的 AI 导师，记得你的盘，也记得你说过的事。排完盘点「带给导师」，就能接着聊。</span>
+<span class="home-desc" id="homeMentorDesc">Ember 是 EMBERMOON 的 AI 导师，记得你的盘，也记得你说过的事。排完盘直接在结果下方问我，或者来导师页接着聊，盘我都看得到。</span>
 <span class="home-go" id="homeMentorGo">去见 Ember →</span>
 </span>
 </button>
@@ -2539,7 +2539,7 @@ var HIDDEN=[[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,6,4],[3,5],[5,3,1],[6,8,4],[7],[4
 var JIE_POS=[[2,2],[4,3],[6,4],[8,5],[10,6],[12,7],[14,8],[16,9],[18,10],[20,11],[22,0],[0,1]];
 var JIE_SET={0:1,2:1,4:1,6:1,8:1,10:1,12:1,14:1,16:1,18:1,20:1,22:1};
 var BZ={
-zh:{title:"八字排盘",tabTarot:"塔罗",tabBazi:"八字",dateLabel:"出生日期（公历）",timeLabel:"出生时间",shichenUnknown:"不知道时辰",exactPh:"或填准确时间",genderLabel:"性别",male:"男",female:"女",draw:"开始排盘",copy:"复制结果",aiBtn:"AI 解读",aiLoading:"正在解读…",aiTitle:"AI 解读",aiError:"解读失败：服务器太忙了，请过一会儿再点一次。",aiRetry:function(n){return "服务器有点忙，正在自动重试（第 "+n+" 次）…解读要等一会儿，别关页面。";},chatGreet:"这张盘我看到了，你想先问哪方面？",chatPh:"想问什么，直接打字…",chatSend:"发送",chatThinking:"正在回复…",chatWait:"还在回复中，这次有点慢，别关页面，再等一下…",chatError:"这条没送出去：自动重试了几次，服务器还是忙。问题已放回输入框，过一会儿点发送再试一次。",chatLimit:"今天的免费 AI 对话已用完（每天 5 句）。开通会员后可以无限对话——点顶部的「我的」就能订阅。",
+zh:{title:"八字排盘",tabTarot:"塔罗",tabBazi:"八字",dateLabel:"出生日期（公历）",timeLabel:"出生时间",shichenUnknown:"不知道时辰",exactPh:"或填准确时间",genderLabel:"性别",male:"男",female:"女",draw:"开始排盘",copy:"复制结果",aiBtn:"AI 解读",aiLoading:"正在解读…",aiTitle:"AI 解读",aiError:"解读失败：服务器太忙了，请过一会儿再点一次。",aiRetry:function(n){return "服务器有点忙，正在自动重试（第 "+n+" 次）…解读要等一会儿，别关页面。";},chatGreet:"我是 Ember。这张盘我看到了，你想先问哪方面？",chatPh:"想问什么，直接打字…",chatSend:"发送",chatThinking:"正在回复…",chatWait:"还在回复中，这次有点慢，别关页面，再等一下…",chatError:"这条没送出去：自动重试了几次，服务器还是忙。问题已放回输入框，过一会儿点发送再试一次。",chatLimit:"今天的免费 AI 对话已用完（每天 5 句）。开通会员后可以无限对话——点顶部的「我的」就能订阅。",
 pillars:["年柱","月柱","日柱","时柱"],dayMaster:"日主",hiddenLabel:"藏干",unknown:"未知",
 solarL:"公历",lunarL:"农历",jieqiL:"节气",dayunL:"大运",forward:"顺行",backward:"逆行",startAt:function(a){return "约 "+a+" 起运";},
 wxL:"五行分布",wxMethod:"按四柱天干 + 地支本气统计",godsL:"十神",
@@ -2949,7 +2949,7 @@ pend.textContent=tt.chatThinking;
 log.appendChild(pend);
 try{ pend.scrollIntoView({behavior:"smooth",block:"nearest"}); }catch(e){}
 var payload=null, loadErr=null;
-try{ payload=JSON.stringify({system:"bazi",chart:bzChartPayload(),language:LANG,question:q,history:history}); }
+try{ payload=JSON.stringify({system:"bazi",chart:bzChartPayload(),language:LANG,question:q,history:history,agent:true}); }
 catch(e){ loadErr=e; }
 function bzChatFail(){
 if(pend.parentNode) pend.parentNode.removeChild(pend);
@@ -4873,22 +4873,22 @@ var $=function(id){return document.getElementById(id);};
 var SYS_CHAT_URL="https://embermoon-backend.jinniezhan.workers.dev/interpret";
 var sysChatDay="", sysChatCount=0;
 var SYS_GREET={
-ziwei:{zh:"命盘排好了，十二宫和四化都摆在上面。你想先问哪一宫——事业、财帛，还是感情？",
+ziwei:{zh:"我是 Ember。命盘排好了，十二宫和四化都摆在上面。你想先问哪一宫——事业、财帛，还是感情？",
 en:"Your Zi Wei chart is cast — all twelve palaces and the Four Transformations are laid out above. Which would you like to ask about first: career, wealth, or love?",
 es:"Tu carta Zi Wei está lista: los doce palacios y las Cuatro Transformaciones están arriba. ¿Qué quieres preguntar primero: carrera, dinero o amor?"},
-vedic:{zh:"星盘排好了，Lagna、九曜落宫和当前大运都在上面。你想先问哪方面？",
+vedic:{zh:"我是 Ember。星盘排好了，Lagna、九曜落宫和当前大运都在上面。你想先问哪方面？",
 en:"Your Vedic chart is cast — the Lagna, the nine grahas and your current dasha are all above. What would you like to ask first?",
 es:"Tu carta védica está lista: el Lagna, los nueve grahas y tu dasha actual están arriba. ¿Qué quieres preguntar primero?"},
-western:{zh:"星盘排好了，行星落座落宫和主要相位都在上面。你想先问哪方面？",
+western:{zh:"我是 Ember。星盘排好了，行星落座落宫和主要相位都在上面。你想先问哪方面？",
 en:"Your chart is cast — the planets in their signs and houses, and the main aspects, are all above. What would you like to ask first?",
 es:"Tu carta está lista: los planetas en sus signos y casas, y los aspectos principales, están arriba. ¿Qué quieres preguntar primero?"},
-tarot:{zh:"牌已经翻开了，都摆在上面。关于你问的这件事，你还想追问什么？",
+tarot:{zh:"我是 Ember。牌已经翻开了，都摆在上面。关于你问的这件事，你还想追问什么？",
 en:"The cards are face up, all laid out above. About the question you asked — what would you like to follow up on?",
 es:"Las cartas ya están boca arriba, todas desplegadas arriba. Sobre lo que preguntaste, ¿qué más quieres saber?"},
-liuyao:{zh:"卦已经摇出来了，本卦、动爻、用神和变卦都在上面。你想问卦里的哪一点？",
+liuyao:{zh:"我是 Ember。卦已经摇出来了，本卦、动爻、用神和变卦都在上面。你想问卦里的哪一点？",
 en:"The hexagram is cast — the main hexagram, moving lines, the yong shen and the changed hexagram are all above. Which part of it would you like to ask about?",
 es:"El hexagrama ya salió: el hexagrama principal, las líneas móviles, el yong shen y el hexagrama cambiado están arriba. ¿Qué parte quieres preguntar?"},
-meihua:{zh:"卦已经起好了，本卦、互卦、变卦和体用生克都在上面。你想先问哪方面？",
+meihua:{zh:"我是 Ember。卦已经起好了，本卦、互卦、变卦和体用生克都在上面。你想先问哪方面？",
 en:"The hexagram is formed — the main, mutual and changed hexagrams, and the ti–yong relation, are all above. What would you like to ask first?",
 es:"El hexagrama ya está formado: el principal, el mutuo, el cambiado y la relación ti–yong están arriba. ¿Qué quieres preguntar primero?"}
 };
@@ -4952,7 +4952,7 @@ pend.textContent=tt.chatThinking;
 e.log.appendChild(pend);
 try{ pend.scrollIntoView({behavior:"smooth",block:"nearest"}); }catch(err){}
 var payload=null, loadErr=null;
-try{ payload=JSON.stringify({system:cfg.sys,chart:cfg.chart(),language:LANG,question:q,history:history}); }
+try{ payload=JSON.stringify({system:cfg.sys,chart:cfg.chart(),language:LANG,question:q,history:history,agent:true}); }
 catch(err){ loadErr=err; }
 function fail(){
 if(pend.parentNode) pend.parentNode.removeChild(pend);
@@ -5194,7 +5194,7 @@ zh:{title:"我的",email:"邮箱",password:"密码",login:"登录",signup:"注�
 checkEmail:"注册成功。如果邮箱收到确认信，先点信里的链接，再回来登录。",
 birthTitle:"我的出生信息",date:"出生日期",time:"出生时间",gender:"性别",male:"男",female:"女",place:"出生地",placePh:"填写你出生的城市",
 saveProfile:"保存出生信息",profileSaved:"已保存。以后排盘会自动带入。",
-savedTitle:"我保存的记录",savedHint:"最多 50 条，满了自动删最旧的。",
+savedTitle:"我保存的记录",mineMemTitle:"Ember 记得",mineMemEmpty:"还没有。你在这里说过的事，会记在这里。",savedHint:"最多 50 条，满了自动删最旧的。",
 emptyList:"还没有保存的记录。做完一次排盘，点「保存这次结果」，就会出现在这里。",
 saveBtn:"保存这次结果",saved:"已保存到「我的」。",needLogin:"先登录才能保存——正在带你去「我的」。",
 noResult:"还没有结果可保存。",notCfg:"暂时还不能登录，请稍后再来看看。",
@@ -5235,7 +5235,7 @@ en:{title:"Mine",email:"Email",password:"Password",login:"Log In",signup:"Sign U
 checkEmail:"You're signed up. If a confirmation email arrives, tap its link first, then come back and log in.",
 birthTitle:"My Birth Details",date:"Birth date",time:"Birth time",gender:"Gender",male:"Male",female:"Female",place:"Birthplace",placePh:"Enter the city where you were born",
 saveProfile:"Save Birth Details",profileSaved:"Saved. Charts will fill these in automatically.",
-savedTitle:"My Saved Readings",savedHint:"Up to 50 — the oldest is removed automatically when full.",
+savedTitle:"My Saved Readings",mineMemTitle:"What Ember remembers",mineMemEmpty:"Nothing yet. What you share here will be kept in this section.",savedHint:"Up to 50 — the oldest is removed automatically when full.",
 emptyList:"Nothing saved yet. After a reading, tap “Save This Result” and it will show up here.",
 saveBtn:"Save This Result",saved:"Saved to “Mine”.",needLogin:"Log in first to save — taking you to “Mine”.",
 noResult:"No result to save yet.",notCfg:"Sign-in isn't available right now. Please check back later.",
@@ -5276,7 +5276,7 @@ es:{title:"Mi cuenta",email:"Correo electrónico",password:"Contraseña",login:"
 checkEmail:"Registro completo. Si llega un correo de confirmación, toca primero su enlace y luego vuelve para iniciar sesión.",
 birthTitle:"Mis datos de nacimiento",date:"Fecha de nacimiento",time:"Hora de nacimiento",gender:"Sexo",male:"Hombre",female:"Mujer",place:"Lugar de nacimiento",placePh:"Escribe la ciudad donde naciste",
 saveProfile:"Guardar datos",profileSaved:"Guardado. Las cartas se rellenarán automáticamente.",
-savedTitle:"Mis lecturas guardadas",savedHint:"Hasta 50; al llenarse se borra la más antigua.",
+savedTitle:"Mis lecturas guardadas",mineMemTitle:"Lo que Ember recuerda",mineMemEmpty:"Todavía nada. Lo que compartas aquí quedará en esta sección.",savedHint:"Hasta 50; al llenarse se borra la más antigua.",
 emptyList:"Aún no tienes nada guardado. Después de una lectura, toca «Guardar este resultado» y aparecerá aquí.",
 saveBtn:"Guardar este resultado",saved:"Guardado en «Mi cuenta».",needLogin:"Inicia sesión primero para guardar: te llevo a «Mi cuenta».",
 noResult:"Aún no hay resultado que guardar.",notCfg:"El inicio de sesión no está disponible por ahora. Vuelve a intentarlo más tarde.",
@@ -5525,6 +5525,42 @@ mineRows=r.data||[];
 renderList();
 });
 }
+/* ---------- Ember 记得：导师长期记忆（mentor_memories 表），显示在「我的」概览 ---------- */
+var mineMemories=[];
+function loadMemories(){
+if(!sb||!mineUser) return;
+sb.from("mentor_memories").select("id,content,kind,created_at").eq("user_id",mineUser.id).order("created_at",{ascending:false}).limit(50).then(function(r){
+if(r.error) return;
+mineMemories=r.data||[];
+renderMineMemories();
+});
+}
+function renderMineMemories(){
+var panel=$("mpanel-overview"); if(!panel) return;
+var box=$("mineMemBox");
+if(!box){
+box=document.createElement("div"); box.id="mineMemBox";
+var h=document.createElement("p"); h.className="bz-sectitle"; h.id="mineMemTitle"; h.style.marginTop="18px"; box.appendChild(h);
+var list=document.createElement("div"); list.id="mineMemList"; box.appendChild(list);
+panel.appendChild(box);
+}
+var t=UMT();
+var title=$("mineMemTitle"); if(title) title.textContent=t.mineMemTitle;
+var list=$("mineMemList"); if(!list) return;
+list.innerHTML="";
+if(!mineMemories.length){
+var e=document.createElement("p"); e.className="bz-note"; e.textContent=t.mineMemEmpty; list.appendChild(e); return;
+}
+mineMemories.forEach(function(m){
+var div=document.createElement("div"); div.className="mine-row"; div.style.cursor="default";
+var tt=document.createElement("span"); tt.className="mr-title"; tt.style.fontWeight="500"; tt.textContent=m.content||""; div.appendChild(tt);
+if(m.kind){ var kd=document.createElement("span"); kd.className="mr-date"; kd.textContent=m.kind; div.appendChild(kd); }
+var del=document.createElement("button"); del.type="button"; del.className="mr-del"; del.textContent=t.del;
+del.addEventListener("click",function(ev){ ev.stopPropagation(); sb.from("mentor_memories").delete().eq("id",m.id).then(function(r){ if(r.error){ toast(t.actionFailed); return; } toast(t.deleted); loadMemories(); }); });
+div.appendChild(del);
+list.appendChild(div);
+});
+}
 function showDetail(row){
 curDetail=row;
 $("mineList").hidden=true;
@@ -5737,7 +5773,7 @@ toast(t.resetDone);
 if($("minePass")) $("minePass").addEventListener("keydown",function(e){ if(e.key==="Enter") doLogin(); });
 if($("mineLogoutBtn")) $("mineLogoutBtn").addEventListener("click",function(){
 if(!sb) return;
-sb.auth.signOut().then(function(){ mineProfile=null; mineRows=[]; authErr(""); });
+sb.auth.signOut().then(function(){ mineProfile=null; mineRows=[]; mineMemories=[]; renderMineMemories(); authErr(""); });
 });
 /* ---------- 改密码：登录状态下直接改，成功后下次登录用新密码 ---------- */
 if($("minePassBtn")) $("minePassBtn").addEventListener("click",function(){
@@ -5881,6 +5917,7 @@ set("mineBackBtn",t.back);
 document.querySelectorAll(".savebtn").forEach(function(b){ b.textContent=t.saveBtn; });
 if(mineCur) $("pageTitle").textContent=t.title;
 if(mineUser&&$("mineDetail")&&$("mineDetail").hidden) renderList();
+renderMineMemories();
 }
 document.querySelectorAll(".langbtn").forEach(function(b){
 b.addEventListener("click",function(){ mineSetTexts(); });
@@ -5904,7 +5941,7 @@ $("pageTitle").textContent=UMT().title;
 ["tnavHome","tnavDong","tnavXi","tnavYin","tnavLearn"].forEach(function(id){ var e=$(id); if(e) e.setAttribute("aria-pressed","false"); });
 if(tm) tm.setAttribute("aria-pressed","true");
 renderMine();
-if(mineUser){ fillProfileForm(); loadReadings(); loadSubscription(); }
+if(mineUser){ fillProfileForm(); loadReadings(); loadMemories(); loadSubscription(); }
 }else{
 if(tm) tm.setAttribute("aria-pressed","false");
 if(mode==="bazi"||mode==="vedic"||mode==="ziwei"||mode==="western") applyProfile(mode);
@@ -5917,7 +5954,7 @@ sb.auth.getSession().then(function(r){
 var s=r&&r.data?r.data.session:null;
 mineUser=s?s.user:null;
 renderMine();
-if(mineUser) loadProfile();
+if(mineUser){ loadProfile(); loadMemories(); }
 loadSubscription();
 });
 sb.auth.onAuthStateChange(function(ev,session){
@@ -5925,7 +5962,7 @@ mineUser=session?session.user:null;
 if(ev==="PASSWORD_RECOVERY") showRecovery();
 renderMine();
 loadSubscription();
-if(mineUser){ loadProfile(); if(mineCur) loadReadings(); }
+if(mineUser){ loadProfile(); if(mineCur){ loadReadings(); loadMemories(); } }
 });
 }
 setInterval(function(){ if(mineCur) renderQuota(); },2000);
@@ -6081,7 +6118,7 @@ legalSetTexts();
 /* EMBER-ANCHOR: js-mentor | 导师页 Ember 逻辑（行 5897–6453） */
 /* ================= 导师页 Ember（第一步） =================
    一个导师、一份共享档案：出生信息（profiles）、保存的盘（saved_readings）、
-   用户说过的事（账号元数据 ember_facts）。回答按流派分段标注，每段写清
+   用户说过的事（mentor_memories 表）。回答按流派分段标注，每段写清
    依据哪张盘、哪个体系，跨流派不合成一个结论。工具页原有各系统对话保留，
    与导师共用同一个每日计数（window.__aiQuota，只计用户发出的消息，
    按用户本地日期零点重置，会员不限）。导师开场 3 句与首次生活问题不计入。 */
@@ -6091,21 +6128,21 @@ var CHAT_URL="https://embermoon-backend.jinniezhan.workers.dev/interpret";
 function L(){ return (typeof LANG!=="undefined"&&LANG)?LANG:"zh"; }
 var TXT={
 zh:{pageTitle:"Ember · EMBERMOON 导师",name:"Ember · EMBERMOON 导师",aiNote:"这是 AI，不是真人。Ember 的回答仅供娱乐参考，不替代医疗、法律、财务等专业意见。",bring:"带给导师",gateHint:"让导师记住你和这张盘",gateBtn:"去登录 / 注册",
-homeZh:"认识你的导师",homeEn:"MEET YOUR MENTOR",homeDesc:"Ember 是 EMBERMOON 的 AI 导师，记得你的盘，也记得你说过的事。排完盘点「带给导师」，就能接着聊。",homeGo:"去见 Ember →",
+homeZh:"认识你的导师",homeEn:"MEET YOUR MENTOR",homeDesc:"Ember 是 EMBERMOON 的 AI 导师，记得你的盘，也记得你说过的事。排完盘直接在结果下方问我，或者来导师页接着聊，盘我都看得到。",homeGo:"去见 Ember →",
 mineTitle:"导师",mineDesc:"Ember 记得你的盘和你说过的事。",mineBtn:"继续和导师聊",
-arcTitle:"导师眼中的你",arcBirth:"出生信息",arcCharts:"保存的盘",arcFacts:"你说过的事",arcNoBirth:"还没有保存出生信息——在「我的」里填一次，排盘会自动带入。",arcNoCharts:"还没有带给导师的盘。排完盘，点结果页底部的「带给导师」。",arcNoFacts:"还没有。你在这里说过的事，会记在这一栏。",del:"删除",
-nowChart:function(n){return "正在聊：你的"+n+"盘";},noChart:"还没有挂上的盘——先去排一张盘，点「带给导师」，Ember 会先看盘再和你聊。",switchHint:"切换正在聊的盘：",
+arcTitle:"导师眼中的你",arcBirth:"出生信息",arcCharts:"保存的盘",arcFacts:"你说过的事",arcNoBirth:"还没有保存出生信息——在「我的」里填一次，排盘会自动带入。",arcNoCharts:"还没有保存的盘。排完盘会自动存到这里。",arcNoFacts:"还没有。你在这里说过的事，会记在这一栏。",del:"删除",
+nowChart:function(n){return "正在聊：你的"+n+"盘";},noChart:"还没有挂上的盘——先去排一张盘，Ember 会自动看到，再和你聊。",chartSoft:"想聊得更具体的话，带一张盘给我，我按它的体系陪你看。",switchHint:"切换正在聊的盘：",
 ph:"想问什么，直接打字…",send:"发送",thinking:"正在回复…",wait:"还在回复中，这次有点慢，别关页面，再等一下…",
 left:function(n){return "今日还剩 "+n+"/5 句";},leftNone:"今天先聊到这里，明天零点后继续。",premiumLeft:"会员 · 导师对话不限句数",
 limitMem:function(m){return "导师还记得你上次说的——「"+m+"」。今天先聊到这里，明天零点后我们接着聊。成为会员后，Ember 可以一直陪你聊，也会把你说的长期记进档案。";},
 limitGen:"导师还记得你上次说的那些事。今天先聊到这里，明天零点后我们接着聊。成为会员后，Ember 可以一直陪你聊，也会把你说的长期记进档案。",
 upTitle:"升级会员，和 Ember 继续聊",upBtn:"去订阅",
-welcome:"我是 Ember，EMBERMOON 的 AI 导师。把任意一张盘带给我，我会按它自己的体系陪你聊；你说过的事，我会记进你的档案。",
+welcome:"我是 Ember，EMBERMOON 的 AI 导师。你排的每一张盘我都看得到，我会按它自己的体系陪你聊；你说过的事，我会记进你的档案。",
 lifeQ:"在继续之前，我想多了解你一点：\n1）你现在最关心的是什么？\n2）你最近在做什么决定？\n3）这件事里，最让你放不下的是什么？\n想到什么说什么就好，我会记进你的档案。",
 lifeAck:"记下了，已经放进你的档案。以后聊起相关的事，我会记得这些。",
 open1:function(ex){return "我先看了这张盘——"+ex;},open2:function(ex){return ex+"——这一块，我们可以慢慢聊。";},open3:function(ex){return "还有一处也在盘里："+ex+"。你想先问哪方面？";},
 basis:function(n,s){return "依据：你的"+n+"盘 · "+s+"体系";},
-missing:function(n){return "你还没有把"+n+"盘带给我——先去排一张，点结果页底部的「带给导师」，我再按那个体系和你聊。";},
+missing:function(n){return "你还没有排"+n+"盘——先去排一张，我会自动看到，再按那个体系和你聊。";},
 attachNote:function(n){return "好，我们接着聊这张"+n+"盘。想问什么都可以。";},
 savedNote:"这张盘已经保存到你的档案里了。",
 errMsg:"这条没送出去，服务器有点忙。问题已放回输入框，过一会儿点发送再试一次。",
@@ -6115,10 +6152,10 @@ toolNames:{bazi:"八字",ziwei:"紫微斗数",vedic:"印占",western:"西占",ta
 sysNames:{bazi:"八字",ziwei:"紫微",vedic:"印占",western:"西占",tarot:"塔罗",liuyao:"六爻",meihua:"梅花"},
 tags:{bazi:"八字视角",ziwei:"紫微视角",vedic:"印占视角",western:"西占视角",tarot:"塔罗视角",liuyao:"六爻视角",meihua:"梅花视角"}},
 en:{pageTitle:"Ember · EMBERMOON Mentor",name:"Ember · EMBERMOON Mentor",aiNote:"This is an AI, not a real person. Ember's answers are for entertainment only and do not replace professional advice.",bring:"Bring to Ember",gateHint:"Let Ember remember you and this chart",gateBtn:"Log in / Sign up",
-homeZh:"Meet your mentor",homeEn:"MEET YOUR MENTOR",homeDesc:"Ember is EMBERMOON's AI mentor — it remembers your charts and what you have told it. After casting a chart, tap “Bring to Ember” to keep talking.",homeGo:"Meet Ember →",
+homeZh:"Meet your mentor",homeEn:"MEET YOUR MENTOR",homeDesc:"Ember is EMBERMOON's AI mentor — it remembers your charts and what you have told it. Ask right below any result, or keep talking on the mentor page — Ember sees every chart you cast.",homeGo:"Meet Ember →",
 mineTitle:"Mentor",mineDesc:"Ember remembers your charts and what you have shared.",mineBtn:"Continue with Ember",
-arcTitle:"You, as Ember sees you",arcBirth:"Birth details",arcCharts:"Saved charts",arcFacts:"Things you have told Ember",arcNoBirth:"No birth details saved yet — add them once under “My” and charts will fill them in automatically.",arcNoCharts:"No chart brought to Ember yet. Cast a chart and tap “Bring to Ember” at the bottom of the result.",arcNoFacts:"Nothing yet. What you share here will be kept in this section.",del:"Delete",
-nowChart:function(n){return "Discussing: your "+n+" chart";},noChart:"No chart attached yet — cast a chart first and tap “Bring to Ember”, and Ember will read it before you talk.",switchHint:"Switch the chart under discussion:",
+arcTitle:"You, as Ember sees you",arcBirth:"Birth details",arcCharts:"Saved charts",arcFacts:"Things you have told Ember",arcNoBirth:"No birth details saved yet — add them once under “My” and charts will fill them in automatically.",arcNoCharts:"No saved charts yet. Charts you cast are saved here automatically.",arcNoFacts:"Nothing yet. What you share here will be kept in this section.",del:"Delete",
+nowChart:function(n){return "Discussing: your "+n+" chart";},noChart:"No chart attached yet — cast a chart first and tap “Bring to Ember”, and Ember will read it before you talk.",chartSoft:"If you want to go deeper on something specific, bring me a chart and I'll read it in its own system.",switchHint:"Switch the chart under discussion:",
 ph:"Ask anything — just type…",send:"Send",thinking:"Replying…",wait:"Still replying — this one is slow. Hang on a little longer…",
 left:function(n){return n+"/5 messages left today";},leftNone:"That is all for today — we continue after midnight.",premiumLeft:"Member · unlimited mentor messages",
 limitMem:function(m){return "Ember still remembers what you said last time — “"+m+"”. Let us pause here today and continue after midnight. As a member, Ember can keep talking with you and keeps what you share in your long-term archive.";},
@@ -6142,7 +6179,7 @@ es:{pageTitle:"Ember · Mentor de EMBERMOON",name:"Ember · Mentor de EMBERMOON"
 homeZh:"Conoce a tu mentor",homeEn:"MEET YOUR MENTOR",homeDesc:"Ember es el mentor de IA de EMBERMOON: recuerda tus cartas y lo que le has contado. Después de levantar una carta, toca «Llevar a Ember» para seguir hablando.",homeGo:"Conocer a Ember →",
 mineTitle:"Mentor",mineDesc:"Ember recuerda tus cartas y lo que le has contado.",mineBtn:"Seguir hablando con Ember",
 arcTitle:"Cómo te ve Ember",arcBirth:"Datos de nacimiento",arcCharts:"Cartas guardadas",arcFacts:"Lo que le has contado",arcNoBirth:"Aún no hay datos de nacimiento guardados: añádelos una vez en «Mi cuenta» y las cartas los usarán automáticamente.",arcNoCharts:"Aún no has traído ninguna carta a Ember. Levanta una y toca «Llevar a Ember» al final del resultado.",arcNoFacts:"Todavía nada. Lo que compartas aquí quedará en esta sección.",del:"Eliminar",
-nowChart:function(n){return "Hablando de: tu carta de "+n;},noChart:"Aún no hay carta adjunta: levanta una primero y toca «Llevar a Ember»; Ember la leerá antes de hablar.",switchHint:"Cambiar la carta en discusión:",
+nowChart:function(n){return "Hablando de: tu carta de "+n;},noChart:"Aún no hay carta adjunta: levanta una primero y toca «Llevar a Ember»; Ember la leerá antes de hablar.",chartSoft:"Si quieres profundizar en algo concreto, tráeme una carta y la leeremos en su propio sistema.",switchHint:"Cambiar la carta en discusión:",
 ph:"Pregunta lo que quieras…",send:"Enviar",thinking:"Respondiendo…",wait:"Sigo respondiendo, esta vez va lento. Espera un poco más…",
 left:function(n){return "Te quedan "+n+"/5 mensajes hoy";},leftNone:"Por hoy es todo; seguimos después de medianoche.",premiumLeft:"Miembro · mensajes ilimitados con Ember",
 limitMem:function(m){return "Ember aún recuerda lo que dijiste la última vez: «"+m+"». Pausemos por hoy y seguimos después de medianoche. Como miembro, Ember puede seguir hablando contigo y guarda lo que compartes en tu archivo a largo plazo.";},
@@ -6173,13 +6210,13 @@ var TOOLS=[
 {tool:"meihua",sec:"meihuaResult",get:function(){ return (typeof mhCopyText!=="undefined")?mhCopyText:""; }},
 {tool:"western",sec:"westResult",get:function(){ return (typeof wCopyText!=="undefined")?wCopyText:""; }}
 ];
-var E={sb:null,user:null,msgs:[],charts:{},active:null,savedRows:[],birth:null,facts:[],lifeAsked:false,lifePending:false,busy:false,pendingBring:null,ageTs:null,greetedKey:"",welcomed:false};
+var E={sb:null,user:null,msgs:[],charts:{},active:null,savedRows:[],birth:null,memories:[],lifeAsked:false,lifePending:false,busy:false,pendingBring:null,ageTs:null,greetedKey:"",welcomed:false,chartSoftShown:false};
 function chartKey(c){ return c.tool+"|"+(c.text||"").length+"|"+(c.text||"").slice(0,60); }
 function chartTitle(tool){ var t=T(); return t.toolNames[tool]+" · "+new Date().toLocaleDateString(); }
 try{ if(window.supabase&&window.SUPABASE_URL&&window.SUPABASE_ANON_KEY) E.sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY); }catch(e){ E.sb=null; }
 function persistMeta(){
 if(!E.sb||!E.user) return;
-var data={ember_facts:E.facts,ember_life_asked:E.lifeAsked};
+var data={ember_life_asked:E.lifeAsked};
 if(E.ageTs) data.age18_confirmed_at=E.ageTs;
 E.sb.auth.updateUser({data:data}).then(function(){},function(){});
 }
@@ -6191,17 +6228,19 @@ if(!r.error&&r.data){ E.savedRows=r.data; renderArchive(); }
 E.sb.from("profiles").select("*").eq("id",E.user.id).maybeSingle().then(function(r){
 if(!r.error&&r.data){ var d=r.data; E.birth={date:d.birth_date||d.date||"",time:d.birth_time||"",place:d.birth_place||d.place||""}; renderArchive(); }
 });
+E.sb.from("mentor_memories").select("id,content,kind,created_at").eq("user_id",E.user.id).order("created_at",{ascending:false}).limit(50).then(function(r){
+if(!r.error&&r.data){ E.memories=r.data; renderArchive(); }
+});
 }
 function onAuth(){
 if(E.user){
 var md=E.user.user_metadata||{};
-if(Array.isArray(md.ember_facts)) E.facts=md.ember_facts.slice(0,50);
 if(md.ember_life_asked) E.lifeAsked=true;
 if(E.ageTs&&!md.age18_confirmed_at) persistMeta();
 loadArchive();
 if(E.pendingBring){ var c=E.pendingBring; E.pendingBring=null; completeBring(c); }
 }else{
-E.charts={}; E.active=null; E.savedRows=[]; E.birth=null;
+E.charts={}; E.active=null; E.savedRows=[]; E.birth=null; E.memories=[];
 }
 renderMentor();
 }
@@ -6306,7 +6345,7 @@ e.textContent=left>0?t.left(left):t.leftNone;
 function showLimit(){
 var t=T(), mem="";
 for(var i=E.msgs.length-1;i>=0;i--){ if(E.msgs[i].role==="user"){ mem=E.msgs[i].content; break; } }
-if(!mem&&E.facts.length) mem=E.facts[E.facts.length-1];
+if(!mem&&E.memories.length) mem=E.memories[0].content||"";
 if(mem&&mem.length>42) mem=mem.slice(0,42)+"…";
 addMsg("assistant",mem?t.limitMem(mem):t.limitGen,"","");
 var up=$("mentorUpgrade"); if(up){ up.hidden=false; var tx=$("mentorUpgradeText"); if(tx) tx.textContent=t.upTitle; var b=$("mentorUpgradeBtn"); if(b) b.textContent=t.upBtn; }
@@ -6329,8 +6368,12 @@ SCHOOL_KEYS.forEach(function(pair){ if(pair[1].test(q)) found.push(pair[0]); });
 return found;
 }
 function callBackend(sys,chartText,chartObj,q,history){
+var sessionP=(E.sb&&E.sb.auth&&E.sb.auth.getSession)?E.sb.auth.getSession().then(function(r){ return (r&&r.data&&r.data.session)?r.data.session.access_token:null; }).catch(function(){ return null; }):Promise.resolve(null);
+return sessionP.then(function(token){
+var body={system:sys,chart:chartObj||chartText,language:L(),question:q,history:history,agent:true};
+if(token) body.accessToken=token;
 var payload;
-try{ payload=JSON.stringify({system:sys,chart:chartObj||chartText,language:L(),question:q,history:history}); }catch(e){ return Promise.reject(e); }
+try{ payload=JSON.stringify(body); }catch(e){ return Promise.reject(e); }
 function once(){
 var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
 var timer=ctrl?setTimeout(function(){ try{ctrl.abort();}catch(e){} },45000):null;
@@ -6347,6 +6390,7 @@ return text;
 }).catch(function(err){ if(timer) clearTimeout(timer); throw err; });
 }
 return once().catch(function(){ return new Promise(function(res,rej){ setTimeout(function(){ once().then(res,rej); },3000); }); });
+});
 }
 function mentorSend(){
 if(E.busy) return;
@@ -6360,19 +6404,15 @@ if(crisisHit(q)){ input.value=""; crisisReply(q); return; }
 if(E.lifePending){
 E.lifePending=false; E.lifeAsked=true;
 addMsg("user",q,"","");
-E.facts.push(q); if(E.facts.length>50) E.facts=E.facts.slice(-50);
-persistMeta(); renderArchive();
 input.value="";
+if(E.sb&&E.user){
+E.sb.from("mentor_memories").insert({user_id:E.user.id,content:q,kind:"fact",source:"life-questions"}).then(function(){ loadArchive(); });
+}
+persistMeta(); renderArchive();
 addMsg("assistant",t.lifeAck,"","");
 return;
 }
 var activeChart=E.active?E.charts[E.active]:null;
-if(!activeChart){
-addMsg("user",q,"","");
-input.value="";
-addMsg("assistant",t.noChart,"","");
-return;
-}
 if(window.EMBERMOON_PREMIUM!==true){
 var today=new Date().toDateString();
 var AQ=window.__aiQuota||(window.__aiQuota={day:"",count:0});
@@ -6383,6 +6423,33 @@ AQ.count++;
 input.value="";
 addMsg("user",q,"","");
 var history=E.msgs.slice(0,-1).slice(-12).map(function(m){ return {role:m.role,content:m.content}; });
+if(!activeChart){
+E.busy=true;
+var sendBtn0=$("mentorSend"); if(sendBtn0) sendBtn0.disabled=true;
+input.disabled=true;
+var pend0=document.createElement("div");
+pend0.className="bz-msg ai pending"; pend0.textContent=t.thinking;
+log.appendChild(pend0);
+var waitNote0=setTimeout(function(){ if(pend0.parentNode) pend0.textContent=t.wait; },15000);
+callBackend("general",null,null,q,history).then(function(text){
+clearTimeout(waitNote0);
+if(pend0.parentNode) pend0.parentNode.removeChild(pend0);
+addMsg("assistant",text,"","");
+if(!E.chartSoftShown){ E.chartSoftShown=true; addMsg("assistant",t.chartSoft,"",""); }
+}).catch(function(){
+clearTimeout(waitNote0);
+if(pend0.parentNode) pend0.parentNode.removeChild(pend0);
+var er=document.createElement("div"); er.className="bz-msg err"; er.textContent=t.errMsg; log.appendChild(er);
+input.value=q;
+}).then(function(){
+E.busy=false;
+if(sendBtn0) sendBtn0.disabled=false;
+input.disabled=false;
+renderLeft();
+try{ input.focus(); }catch(e){}
+});
+return;
+}
 var schools=detectSchools(q);
 var targets=[];
 schools.forEach(function(s){ if(E.charts[s]) targets.push(s); });
@@ -6422,6 +6489,7 @@ try{ input.focus(); }catch(e){}
 }
 /* ---------- 导师页渲染 ---------- */
 function enterMentor(){
+if(typeof autoAttach==="function") autoAttach();
 setMode("mentor");
 window.scrollTo({top:0,behavior:"smooth"});
 renderMentor();
@@ -6498,12 +6566,13 @@ line(E.charts[k].title);
 });
 if(!E.savedRows.length&&!Object.keys(E.charts).length) line(t.arcNoCharts);
 sec(t.arcFacts);
-if(!E.facts.length) line(t.arcNoFacts);
-E.facts.forEach(function(f,i){
+if(!E.memories.length) line(t.arcNoFacts);
+E.memories.forEach(function(m){
 var row=document.createElement("div"); row.className="mentor-fact";
-var s=document.createElement("span"); s.textContent=f; row.appendChild(s);
+var s=document.createElement("span"); s.textContent=m.content||""; row.appendChild(s);
+if(m.kind){ var k=document.createElement("span"); k.className="ms-date"; k.style.flex="0 0 auto"; k.style.fontSize="12px"; k.style.color="var(--ink-45)"; k.textContent=m.kind; row.appendChild(k); }
 var del=document.createElement("button"); del.type="button"; del.className="mr-del"; del.textContent=t.del;
-del.addEventListener("click",function(){ E.facts.splice(i,1); persistMeta(); renderArchive(); });
+del.addEventListener("click",function(){ if(!E.sb) return; E.sb.from("mentor_memories").delete().eq("id",m.id).then(function(){ loadArchive(); }); });
 row.appendChild(del);
 body.appendChild(row);
 });
@@ -6518,12 +6587,21 @@ bar.appendChild(btn);
 sec.appendChild(bar);
 item.bar=bar;
 });
-setInterval(function(){
+/* 统一 Ember：结果一出自动挂到导师身上，不再需要「带给导师」按钮 */
+function autoAttach(){
 TOOLS.forEach(function(item){
-if(!item.bar) return;
-var has=false; try{ has=!!item.get(); }catch(e){}
-item.bar.hidden=!has;
+var text=""; try{ text=item.get()||""; }catch(e){}
+if(!text) return;
+var cur=E.charts[item.tool];
+if(cur&&cur.text===text) return;
+var chart={tool:item.tool,text:text,title:chartTitle(item.tool)};
+attachChart(chart);
+if(E.user) saveChart(chart);
 });
+}
+setInterval(function(){
+TOOLS.forEach(function(item){ if(item.bar) item.bar.hidden=true; });
+autoAttach();
 if(!$("mentorSec").hidden) renderLeft();
 },800);
 var hc=$("homeMentor"); if(hc) hc.addEventListener("click",function(){ enterMentor(); });
@@ -6674,10 +6752,10 @@ intents:[["self","了解我自己 / 性格天赋"],["love","感情"],["person","
 styles:[["western","西方星座"],["chinese","中国传统（八字、卦）"],["vedic","印度占星"],["any","不知道 / 都行"]],
 recWhy:{self:"先看一张完整的你：本命盘把性格、天赋和人生主题一次摊开。",selfBazi:"八字从日主和五行看你的底色与天赋，适合长期了解自己。",selfVedic:"印占本命盘看上升与九曜，适合从另一个传统认识自己。",fortune:"行运看的是这段时间什么在被触发，正对“最近怎么样”。",fortuneBazi:"八字结合大运流年看近期节奏，适合问一段时间的变化。",fortuneVedic:"印占大运看你正走哪一步运，适合问近期阶段主题。",love:"合盘把两个人的盘叠在一起看互动，比单盘更对题。",loveBazi:"八字合看两个人的五行互补与冲突点。",loveVedic:"印占本命盘先看你自己的感情模式。",person:"合盘专为“两个人”而设，直接看你们的互动与卡点。",specific:"具体问题用塔罗最直接：一事一问，牌面给方向。",specificLiuyao:"六爻也是一事一问：摇卦看这件事的应期与吉凶，适合想换个角度再看同一个问题。",newbie:"先看手册新手篇，十分钟弄懂每个系统在看什么，再选不迟。",newbieTarot:"塔罗不用填出生信息，抽一张牌就能先感受一下占卜是怎么回事。"},
 goBtn:"就用这个",swap:"换一个",youChose:"你选的是：",nowViewing:"现在带你看：",guidePrompt:{self:"我想先了解自己的性格和天赋，从哪里看起？",fortune:"我最近一段时间的运势重点是什么？",love:"我想看看这段感情的互动模式。",person:"我想看看我和这个人的互动与卡点。",specific:"",newbie:""},
-tabs:["概览","命盘档案","订阅","账号"],recent:"最近记录",recentNone:"还没有保存的记录。排完盘点「带给导师」，盘会自动存到这里。",goChart:"去排盘",filters:["全部","东玄","西占","印占","塔罗"],
+tabs:["概览","命盘档案","订阅","账号"],recent:"最近记录",recentNone:"还没有保存的记录。排完盘会自动存到这里。",goChart:"去排盘",filters:["全部","东玄","西占","印占","塔罗"],
 subDisc:"价格与周期：月度 $9.99/月 · 季度 $24.99/季 · 年度 $79.99/年（折合约 $6.67/月）。订阅按所选周期自动续费，付款由 Stripe 处理；可随时在本页在线取消，取消后当前周期内仍可使用，到期不再扣费。",cancelBtn:"取消订阅",cancelFree:"你现在是免费版，没有正在续费的订阅。",cancelPro:"订阅由 Stripe 管理；当前 Stripe 还没开通，暂时无法在线取消，开通后本入口会直接打开账单门户。",
 acctLang:"界面语言",acctLangNote:"点页面右上角可切换 中文 / English / Español",authNote:"登录后可以保存记录、使用导师 Ember——导师会记住你的盘和你说过的事。排盘工具不需要登录也能用。",detailMentor:"带去和导师继续聊",
-recqTitle:"推荐问题 · 点一个直接问导师",recqNote:"和导师页是同一个 Ember、同一段对话，共用每天 5 句；也可以在结果下方点「带给导师」。",arcHint:"合盘的对象不用单独建档：在合盘工具里填对方的出生信息排盘，再点「带给导师」，Ember 会按合盘接着聊。你在对话里说过的事会记进上面的档案，每条都能删除。",picksTitle:"手册精选",
+recqTitle:"推荐问题 · 点一个直接问导师",recqNote:"和导师页是同一个 Ember、同一段对话，共用每天 5 句。盘已经自动挂上了，直接问。",arcHint:"合盘的对象不用单独建档：在合盘工具里填对方的出生信息排盘，Ember 会自动看到，按合盘接着聊。你在对话里说过的事会记进上面的档案，每条都能删除。",picksTitle:"手册精选",
 toolNames:{westernNatal:"西占 · 本命盘",westernSyn:"西占 · 合盘",westernTra:"西占 · 行运",bazi:"八字",vedic:"印占 · 本命盘",vedicDasha:"印占 · 大运",tarot:"塔罗",liuyao:"六爻",learn:"手册 · 新手篇"}},
 en:{help:"Help me choose",self:"I'll browse myself",redo:"Restart the guide",welcome:"Welcome back",cont:"Continue with Ember",newChart:"Cast a new chart",left:function(n){return n+" mentor messages left today";},leftNone:"Ember remembers you — we continue after midnight",q1:"What would you like to ask?",q2:"Which style feels more familiar?",
 intents:[["self","Myself / character & talents"],["love","Love"],["person","Me and someone"],["fortune","My luck lately"],["specific","A specific question today"],["newbie","I know nothing — just looking"]],
